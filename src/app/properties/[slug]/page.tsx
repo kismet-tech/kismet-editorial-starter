@@ -11,7 +11,7 @@ import { definePage, KismetPageType } from '@kismet-tech/sdk';
 import { toNextMetadata } from '@kismet-tech/sdk/next';
 import { buildConfiguredCheckoutUrl } from '@kismet-tech/sdk/contracts';
 import { Kismet, type KismetPagePropsFor } from '@kismet-tech/sdk/react';
-import { GraphLinks } from '@kismet-tech/sdk/schema';
+import { GraphLinks, graphLinks } from '@kismet-tech/sdk/schema';
 import { ProvenancePropertyDetail } from '@/components/fixtures/provenance-elements';
 import { RecipeExample } from '@/components/recipes/recipe-example';
 import { starterTheme } from '@/themes/active';
@@ -53,7 +53,7 @@ async function loadPropertyPageDefinition(
         type: KismetPageType.PROPERTY,
         canonicalUrl: `${canonicalSiteOrigin()}/properties/${property.slug}`,
         title: property.name,
-        ...(property.shortSummary ? { description: property.shortSummary } : {}),
+        description: property.shortSummary || property.tagline || [property.name, property.location?.locality].filter(Boolean).join(' in '),
         data: property,
     });
 }
@@ -109,10 +109,13 @@ export default async function PropertyDetailPage({ params, searchParams }: Props
     const detail = (
         <>
             <div className="machine-links">
+                {!graphLinks(property).some(link => link.rel === 'hasReviews') && (
+                    <a rel="hasReviews" data-kismet-rel="hasReviews" href={`/properties/${property.slug}/reviews`}>Guest reviews</a>
+                )}
                 <GraphLinks
                     entity={property}
                     label="Property resources"
-                    hrefFor={(link) => (link.rel === 'hasReviews' ? '#reviews' : '/properties')}
+                    hrefFor={(link) => (link.rel === 'hasReviews' ? `/properties/${property.slug}/reviews` : '/properties')}
                 />
                 <RecipeExample
                     recipeId="configured-checkout"

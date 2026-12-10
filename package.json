@@ -10,14 +10,14 @@
     "check:site": "kismet check"
   },
   "dependencies": {
+    "@kismet-tech/fixtures": "file:vendor/fixtures",
     "@kismet-tech/sdk": "0.2.1-beta.4-installation-connect.20261209.2",
+    "@t3-oss/env-nextjs": "^0.13.11",
+    "@tailwindcss/postcss": "4.1.18",
     "next": "16.3.5",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "@kismet-tech/fixtures": "file:vendor/fixtures",
-    "@t3-oss/env-nextjs": "^0.13.11",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4"
+    "tailwindcss": "4.1.18"
   },
   "devDependencies": {
     "@types/node": "^22",
