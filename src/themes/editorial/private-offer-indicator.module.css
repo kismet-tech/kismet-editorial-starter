@@ -1,0 +1,117 @@
+.tag {
+    border: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    list-style: none;
+    background: var(--offer-surface, #f4f4f4);
+    color: var(--offer-ink, #262626);
+    cursor: pointer;
+}
+.tag::-webkit-details-marker {
+    display: none;
+}
+.tag:hover,
+.tag:focus-visible {
+    background: var(--offer-hover, #e8e8e8);
+}
+.anchor {
+    position: relative;
+    display: inline-flex;
+}
+.panel {
+    position: absolute;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-end: 0;
+    z-index: 5;
+    box-sizing: border-box;
+    width: min(26rem, calc(100vw - 3rem));
+    max-height: min(75vh, 32rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--offer-panel, #fff);
+    color: var(--offer-ink, #222);
+    border: 1px solid var(--offer-border, #ddd);
+    border-radius: 12px;
+    box-shadow: 0 12px 36px #0002;
+    padding: 16px;
+}
+.panel h2 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 650;
+}
+.rows {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    container-type: inline-size;
+}
+.row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--offer-border, #dedede);
+}
+.photo {
+    flex: none;
+    width: 31%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: 7px;
+}
+.copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.copy p,
+.price {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    margin: 4px 0;
+}
+.copy p,
+.price small {
+    color: var(--offer-muted, #555);
+}
+.price small {
+    display: block;
+    font-size: 0.75rem;
+}
+.title,
+.modify {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: start;
+}
+.title {
+    font-weight: 650;
+}
+.modify {
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    min-height: 32px;
+}
+.title:hover,
+.title:focus-visible {
+    text-decoration: underline;
+}
+@container (max-width:235px) {
+    .row {
+        flex-direction: column;
+    }
+    .photo {
+        width: 100%;
+        aspect-ratio: 2/1;
+    }
+}

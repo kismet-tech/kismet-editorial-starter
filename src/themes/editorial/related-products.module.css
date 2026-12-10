@@ -1,0 +1,20 @@
+section:has(> .rail) > h2 {
+    margin: 0 0 1rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+.rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(85%, clamp(17rem, (100% - 2rem) / 3, 26rem));
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x proximity;
+}
+.rail > * {
+    min-width: 0;
+    scroll-snap-align: start;
+}

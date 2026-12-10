@@ -1,0 +1,662 @@
+/* Private checkout uses the existing guest/checkout tokens; no global resets. */
+.kismet-private-checkout {
+  --pc-ink: var(--kg-ink, var(--vr-text, #242629));
+  --pc-muted: var(--kg-muted, var(--vr-text-muted, #62666c));
+  --pc-line: var(--kg-line, var(--vr-border, #dedfe2));
+  --pc-paper: var(--kg-paper, var(--vr-background, #fff));
+  --pc-radius: var(--kg-radius-control, 8px);
+  font-family: var(--kg-font, var(--vr-font-body, Arial, sans-serif));
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--pc-ink);
+  background: var(--pc-paper);
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+}
+.kismet-private-checkout * {
+  box-sizing: border-box;
+}
+.kismet-private-checkout h1,
+.kismet-private-checkout h2,
+.kismet-private-checkout h3,
+.kismet-private-checkout p {
+  margin: 0;
+}
+.kismet-private-checkout h1 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+.kismet-private-checkout h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.kismet-private-checkout h3 {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.kismet-private-checkout button,
+.kismet-private-checkout input {
+  font: inherit;
+  color: inherit;
+}
+.kismet-private-checkout a,
+.kismet-private-checkout .pc-link {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.kismet-private-checkout :focus-visible {
+  outline: 2px solid var(--pc-ink);
+  outline-offset: 4px;
+}
+.kismet-private-checkout .pc-container {
+  width: 100%;
+  max-width: 1184px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+.kismet-private-checkout .pc-header {
+  border-bottom: 1px solid var(--pc-line);
+}
+.kismet-private-checkout .pc-header-inner {
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 20px;
+}
+.kismet-private-checkout .pc-header a {
+  font-size: 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.kismet-private-checkout .pc-brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.kismet-private-checkout .kismet-guest-brand-logo {
+  height: 32px;
+  max-width: 140px;
+  object-fit: contain;
+}
+.kismet-private-checkout .pc-cross {
+  color: var(--pc-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+.kismet-private-checkout .pc-kismet {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.7px;
+}
+.kismet-private-checkout .pc-kismet img {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.kismet-private-checkout .pc-intro {
+  padding-block: 36px 28px;
+}
+.kismet-private-checkout .pc-intro p {
+  color: var(--pc-muted);
+  margin-top: 8px;
+}
+.kismet-private-checkout .pc-identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.kismet-private-checkout .pc-identity strong {
+  font-weight: 500;
+}
+.kismet-private-checkout .pc-link {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 10px 0;
+  min-height: 44px;
+  text-align: left;
+}
+.kismet-private-checkout .pc-grid {
+  display: flow-root;
+}
+.kismet-private-checkout .pc-grid > * {
+  min-width: 0;
+}
+.kismet-private-checkout .pc-status:empty {
+  display: none;
+}
+.kismet-private-checkout .pc-property {
+  border: 1px solid var(--pc-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.kismet-private-checkout .pc-property-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+}
+.kismet-private-checkout .pc-property-body {
+  padding: 24px;
+}
+.kismet-private-checkout .pc-property h2 {
+  font-size: 20px;
+  margin: 8px 0;
+}
+.kismet-private-checkout .pc-eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-property-body > p:not(.pc-eyebrow) {
+  font-size: 14px;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-dates {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--pc-line);
+}
+.kismet-private-checkout dt {
+  color: var(--pc-muted);
+}
+.kismet-private-checkout dd {
+  margin: 0;
+  font-weight: 500;
+}
+.kismet-private-checkout .pc-dates dt {
+  font-size: 14px;
+}
+.kismet-private-checkout .pc-guest {
+}
+.kismet-private-checkout .pc-summary {
+  border: 1px solid var(--pc-line);
+  border-radius: 12px;
+  padding: 24px;
+}
+.kismet-private-checkout .pc-payment {
+}
+.kismet-private-checkout .pc-policies {
+  border-top: 1px solid var(--pc-line);
+  padding-top: 28px;
+}
+.kismet-private-checkout .pc-section > h2 {
+  margin-bottom: 20px;
+}
+.kismet-private-checkout .pc-section > h3 {
+  margin: 16px 0 8px;
+}
+.kismet-private-checkout .pc-section > p {
+  margin-bottom: 16px;
+}
+.kismet-private-checkout fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.kismet-private-checkout .pc-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+}
+.kismet-private-checkout .pc-fields label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  min-width: 0;
+}
+.kismet-private-checkout input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius);
+  padding: 12px;
+  background: var(--pc-paper);
+  font-size: 16px;
+}
+.kismet-private-checkout input[readonly] {
+  background: var(--vr-surface, #f6f6f5);
+}
+.kismet-private-checkout .pc-wide {
+  grid-column: 1/-1;
+}
+.kismet-private-checkout .pc-muted {
+  font-size: 14px;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-price-lines {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 8px;
+}
+.kismet-private-checkout .pc-price-lines > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.kismet-private-checkout .pc-price-lines dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  max-width: 65%;
+  overflow-wrap: anywhere;
+}
+.kismet-private-checkout .pc-price-lines .pc-total {
+  padding-top: 18px;
+  border-top: 1px solid var(--pc-line);
+  font-size: 18px;
+}
+.kismet-private-checkout .pc-total dt,
+.kismet-private-checkout .pc-total dd {
+  font-weight: 600;
+  color: var(--pc-ink);
+}
+.kismet-private-checkout .pc-total span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-schedule {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--pc-line);
+}
+.kismet-private-checkout .pc-schedule p {
+  margin-top: 16px;
+}
+.kismet-private-checkout .pc-payment-slot {
+  border: 1px solid var(--pc-line);
+  border-radius: 12px;
+  padding: 24px;
+}
+.kismet-private-checkout .pc-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.kismet-private-checkout .pc-consent input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 4px 0;
+  accent-color: var(--pc-ink);
+}
+.kismet-private-checkout .pc-notice {
+  border: 1px solid var(--pc-line);
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--vr-surface, #f7f7f5);
+}
+.kismet-private-checkout .pc-notice h2 {
+  font-size: 20px;
+}
+.kismet-private-checkout .pc-notice p,
+.kismet-private-checkout .pc-notice button {
+  margin-top: 12px;
+}
+.kismet-private-checkout .pc-success {
+  background: #f2f6f1;
+}
+.kismet-private-checkout .pc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--pc-radius);
+  padding: 12px 20px;
+  background: var(--pc-ink);
+  color: var(--pc-paper);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.4;
+}
+.kismet-private-checkout .pc-button:disabled {
+  background: var(--kg-disabled-paper, #e9e9e9);
+  color: var(--kg-disabled-ink, #777);
+  cursor: not-allowed;
+}
+.kismet-private-checkout .pc-paybar {
+  position: fixed;
+  z-index: 30;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding-block: 16px max(16px, env(safe-area-inset-bottom));
+  background: var(--pc-paper);
+  border-top: 1px solid var(--pc-line);
+}
+.kismet-private-checkout .pc-paybar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.kismet-private-checkout .pc-paybar strong {
+  display: block;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.kismet-private-checkout .pc-paybar span,
+.kismet-private-checkout .pc-paybar p {
+  font-size: 14px;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-pay {
+  border-radius: 999px;
+  font-size: 18px;
+  max-width: 360px;
+  min-width: 280px;
+}
+.kismet-private-checkout .pc-authorized {
+  padding-bottom: calc(var(--pc-bar-height, 160px) + 24px);
+}
+.kismet-private-checkout .pc-complete {
+  padding-bottom: 0;
+}
+.kismet-private-checkout .pc-authorized input {
+  scroll-margin-block: 100px 220px;
+}
+.kismet-private-checkout .pc-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 24px 180px;
+  margin-top: 48px;
+  border-top: 1px solid var(--pc-line);
+  font-size: 14px;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-attribution {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.kismet-private-checkout .pc-sign-in {
+  max-width: 440px;
+  margin-bottom: 80px;
+}
+.kismet-private-checkout .pc-sign-in .kismet-guest-options {
+  padding: 0;
+  text-align: left;
+}
+.kismet-private-checkout .pc-sign-in .kismet-guest-methods {
+  margin: 0;
+  gap: 12px;
+}
+.kismet-private-checkout .pc-sign-in .kismet-guest-methods button {
+  font-size: 16px;
+  min-height: 52px;
+}
+.kismet-private-checkout
+  .pc-sign-in
+  .kismet-guest-methods
+  button
+  span:last-child {
+  padding-inline: 32px;
+}
+.kismet-private-checkout .pc-loading {
+  display: grid;
+  gap: 20px;
+  min-height: 400px;
+}
+.kismet-private-checkout .pc-loading div {
+  height: 56px;
+  background: #f4f4f3;
+  border-radius: 8px;
+  max-width: 680px;
+}
+.kismet-private-checkout .pc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 1023px) {
+  .kismet-private-checkout .pc-container {
+    max-width: 728px;
+    padding-inline: 24px;
+  }
+  .kismet-private-checkout .pc-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .kismet-private-checkout .pc-grid > * {
+    width: 100%;
+  }
+  .kismet-private-checkout .pc-status {
+    order: -1;
+  }
+  .kismet-private-checkout .pc-property-image {
+    aspect-ratio: 2.3;
+  }
+  .kismet-private-checkout .pc-dates {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kismet-private-checkout .pc-property-body {
+    padding: 20px;
+  }
+  .kismet-private-checkout .pc-pay {
+    min-width: 0;
+    width: 48%;
+    flex-shrink: 0;
+  }
+  .kismet-private-checkout .pc-header-inner {
+    min-height: 80px;
+  }
+}
+@media (max-width: 480px) {
+  .kismet-private-checkout .pc-container {
+    padding-inline: 16px;
+  }
+  .kismet-private-checkout h1 {
+    font-size: 28px;
+  }
+  .kismet-private-checkout .pc-intro {
+    padding-block: 28px 24px;
+  }
+  .kismet-private-checkout .pc-header-inner {
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .kismet-private-checkout .pc-header a {
+    font-size: 12px;
+    max-width: 92px;
+  }
+  .kismet-private-checkout .pc-brand {
+    font-size: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .kismet-private-checkout .pc-kismet {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .kismet-private-checkout .pc-kismet img {
+    width: 22px;
+    height: 22px;
+  }
+  .kismet-private-checkout .pc-property-body,
+  .kismet-private-checkout .pc-summary,
+  .kismet-private-checkout .pc-payment-slot {
+    padding: 16px;
+  }
+  .kismet-private-checkout .pc-fields {
+    grid-template-columns: 1fr;
+  }
+  .kismet-private-checkout .pc-paybar-inner {
+    gap: 12px;
+    align-items: center;
+  }
+  .kismet-private-checkout .pc-pay {
+    font-size: 17px;
+    padding: 12px;
+  }
+  .kismet-private-checkout .pc-paybar strong {
+    font-size: 20px;
+  }
+  .kismet-private-checkout .pc-paybar p {
+    font-size: 12px;
+  }
+  .kismet-private-checkout .pc-dates {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kismet-private-checkout .pc-notice {
+    animation: pc-appear 140ms ease-out;
+  }
+  @keyframes pc-appear {
+    from {
+      opacity: 0.6;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+/* Let the native mobile keyboard keep the focused field visible. */
+@media (max-width: 767px) {
+  .kismet-private-checkout:has(input:not([type="checkbox"]):focus) .pc-paybar {
+    position: static;
+    margin-top: 24px;
+  }
+  .kismet-private-checkout:has(input:not([type="checkbox"]):focus)
+    .pc-authorized {
+    padding-bottom: 0;
+  }
+}
+
+/* Independent desktop columns retain the mobile reading order in the DOM.
+   Right-hand cards must not stretch the rows containing guest/payment fields. */
+@media (min-width: 1024px) {
+  .kismet-private-checkout .pc-grid {
+    display: flow-root;
+  }
+  .kismet-private-checkout .pc-grid > .pc-property,
+  .kismet-private-checkout .pc-grid > .pc-summary {
+    float: right;
+    clear: right;
+    width: calc((100% - 32px) / 3);
+    margin: 0 0 28px 32px;
+  }
+  .kismet-private-checkout .pc-grid > .pc-status,
+  .kismet-private-checkout .pc-grid > .pc-guest,
+  .kismet-private-checkout .pc-grid > .pc-payment,
+  .kismet-private-checkout .pc-grid > .pc-policies {
+    width: calc((100% - 32px) * 2 / 3);
+    margin-bottom: 28px;
+  }
+}
+
+/* Saved payment method: one quiet card row and secondary actions. */
+.kismet-private-checkout .pc-wallet fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 4px;
+}
+.kismet-private-checkout .pc-wallet-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 18px 16px;
+  border: 1px solid var(--pc-line);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--pc-paper);
+}
+.kismet-private-checkout .pc-wallet-card:has(input:checked) {
+  border-color: var(--pc-ink);
+}
+.kismet-private-checkout .pc-wallet-card input {
+  margin: 0;
+  flex-shrink: 0;
+}
+.kismet-private-checkout .pc-wallet-card-icon {
+  color: var(--pc-muted);
+  flex-shrink: 0;
+}
+.kismet-private-checkout .pc-wallet-card-description strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+.kismet-private-checkout .pc-wallet-card-description small {
+  display: block;
+  color: var(--pc-muted);
+  margin-top: 4px;
+  font-size: 13px;
+}
+.kismet-private-checkout .pc-wallet .pc-link {
+  margin-left: 0;
+  font-size: 14px;
+}
+.kismet-private-checkout .pc-wallet-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 6px;
+}
+.kismet-private-checkout .pc-wallet-stripe {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--pc-muted);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.kismet-private-checkout .pc-wallet-stripe > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.kismet-private-checkout .pc-wallet-stripe svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.kismet-private-checkout .pc-payment-slot:has(.pc-wallet) {
+  border: 0;
+  padding: 0;
+}
+.kismet-private-checkout .pc-wallet input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pc-ink);
+}
+
+.kismet-private-checkout .pc-brand picture { display: flex; align-items: center; }
+.kismet-private-checkout .pc-paybar p:empty { display: none; }

@@ -1,0 +1,52 @@
+.checkout {
+    border-radius: 0.75rem;
+}
+.open,
+.drawer > header button {
+    font: inherit;
+    color: inherit;
+    border: 1px solid var(--checkout-border, #dedede);
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.45rem;
+    background: transparent;
+}
+.drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(100%, 40rem);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    padding: 0;
+    background: inherit;
+    color: inherit;
+    font-family: inherit;
+}
+.drawer::backdrop {
+    background: rgb(0 0 0 / 0.45);
+}
+.drawer > header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: inherit;
+    border-bottom: 1px solid var(--checkout-border, #dedede);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+}
+.drawer > header h2,
+.notice > h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+.notice {
+    padding: 1rem 1.25rem;
+}
+.notice dd {
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+}

@@ -1,0 +1,15 @@
+export const searchLabels = {
+    destination: 'Destination',
+    anywhere: 'Anywhere',
+    arrival: 'Arrival',
+    departure: 'Departure',
+    addDate: 'Add date',
+    guests: 'Guests',
+    submit: 'Search',
+    ask: 'Search in your own words',
+    askPlaceholder: 'A quiet home near the water for four',
+    selectDates: 'Stay dates',
+    clearDates: 'Clear dates',
+    closeDates: 'Done',
+    incompleteDates: 'Choose a departure date.',
+};

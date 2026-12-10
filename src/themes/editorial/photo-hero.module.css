@@ -1,0 +1,88 @@
+.hero {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    min-height: var(--editorial-hero-height, clamp(27rem, 60svh, 42rem));
+    align-items: end;
+    isolation: isolate;
+    color: var(--editorial-hero-text, #fff);
+    background: var(--editorial-accent, #171717);
+}
+
+.hero img {
+    z-index: -2;
+    object-fit: cover;
+    object-position: center 56%;
+}
+
+.hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: '';
+}
+
+.hero::after {
+    background: linear-gradient(
+        0deg,
+        var(--editorial-hero-shade, rgb(0 0 0 / 82%)),
+        var(--editorial-hero-shade-mid, rgb(0 0 0 / 46%)) 24%,
+        var(--editorial-hero-shade-low, rgb(0 0 0 / 16%)) 52%,
+        transparent 78%
+    );
+}
+
+.heroContent {
+    width: min(var(--editorial-width, 82rem), calc(100% - 2 * var(--editorial-gutter, 1.5rem)));
+    margin-inline: auto;
+    padding-block: 4rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.hero h1 {
+    margin: 0 0 clamp(1.3rem, 2.5vw, 2rem);
+    font: 400 clamp(2.45rem, 6.1vw, 6.45rem) / 1 var(--editorial-display, system-ui, sans-serif);
+    letter-spacing: -0.037em !important;
+    text-wrap: balance;
+}
+
+.heroContent > p {
+    max-width: 42ch;
+    margin: -0.85rem 0 1.2rem;
+}
+
+.heroBackdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.heroBackdrop .heroFrame {
+    opacity: 0;
+}
+
+.heroBackdrop .heroFrame[data-previous] {
+    z-index: -2;
+    opacity: 1;
+}
+
+.heroBackdrop .heroFrame[data-current] {
+    z-index: -1;
+    opacity: 1;
+    transition: opacity 0.45s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heroBackdrop .heroFrame[data-current] {
+        transition: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .heroContent {
+        padding-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.35rem, 9.6vw, 4.3rem);
+    }
+}

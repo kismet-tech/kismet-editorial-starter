@@ -1,0 +1,44 @@
+.nav header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+.nav details {
+    position: relative;
+}
+.nav summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+.nav details div {
+    position: absolute;
+    z-index: 1;
+    background: white;
+    color: #171717;
+    padding: 0.65rem;
+    box-shadow: 0 3px 14px #0002;
+    min-width: 10rem;
+}
+.nav details a {
+    display: block;
+    padding: 0.3rem;
+}
+.rail {
+    display: flex;
+    gap: 0.8rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+}
+.rail a {
+    flex: 0 0 min(72%, 14rem);
+    scroll-snap-align: start;
+    text-decoration: none;
+}
+.rail img {
+    width: 100%;
+    aspect-ratio: 5/4;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 0.4rem;
+}

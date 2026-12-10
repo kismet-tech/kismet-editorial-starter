@@ -1,0 +1,110 @@
+.picker {
+    --vr-primary: var(--kismet-picker-accent, #171717);
+    --vr-primary-contrast: var(--kismet-picker-on-accent, #fff);
+    --vr-primary-soft: var(--kismet-picker-selection, #ededed);
+    --vr-background: var(--kismet-picker-background, #fff);
+    --vr-bg: var(--kismet-picker-on-accent, #fff);
+    --vr-surface: var(--kismet-picker-surface, #f5f5f5);
+    --vr-border: var(--kismet-picker-border, #dedede);
+    --vr-text: var(--kismet-picker-foreground, #171717);
+    --vr-text-muted: var(--kismet-picker-muted, #595959);
+    --vr-font-body: var(--kismet-picker-font, system-ui, sans-serif);
+    --vr-font-heading: var(--kismet-picker-font, system-ui, sans-serif);
+    --vr-radius-md: var(--kismet-picker-radius, 0.375rem);
+    --vr-radius-lg: var(--kismet-picker-radius, 0.375rem);
+    --vr-shadow-lg: none;
+
+    container-type: inline-size;
+    width: 100%;
+    max-width: var(--kismet-picker-max-width, 50rem);
+    margin-inline: auto;
+    color: var(--vr-text);
+    font-family: var(--vr-font-body);
+}
+
+.picker :global(.kismet-fixture-stay-picker) {
+    max-width: none;
+    gap: 1rem;
+    padding: clamp(1rem, 4cqi, 1.75rem);
+}
+
+.picker :global(.kismet-fixture-stay-picker__heading) > p,
+.picker :global(.kismet-fixture-stay-picker__disclosure) {
+    display: none;
+}
+
+.picker :global(.kismet-fixture-stay-picker__heading) > h2 {
+    font-weight: 600;
+}
+
+.picker :global(.kismet-fixture-stay-picker__fields) span {
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 0.75rem;
+}
+
+.picker :global(.kismet-fixture-stay-picker__fields) input:focus-visible {
+    outline-offset: 1px;
+}
+
+/* Seven 44px days and six 2px gaps. Let the grid shrink on small phones. */
+.picker {
+    --month-grid-width: 20rem;
+}
+
+.picker :global([data-kismet-fixture='stay-dates-calendar']) {
+    width: 100%;
+    min-width: 0;
+    max-width: var(--month-grid-width);
+    margin-inline: auto;
+}
+
+.picker[data-months='2'] :global([data-kismet-fixture='stay-dates-calendar']) {
+    max-width: calc(2 * var(--month-grid-width) + 41px);
+}
+
+.picker :global(.vr-cal__rate) {
+    color: var(--vr-text-muted);
+}
+
+.picker :global(.vr-cal__nav-btn) {
+    border-radius: var(--vr-radius-md);
+}
+
+.note,
+.total {
+    margin: 0.6rem 0 0;
+    color: var(--vr-text-muted);
+    font-size: 0.8125rem;
+}
+
+.total {
+    color: var(--vr-text);
+    font-weight: 600;
+}
+
+@container (min-width: 30rem) {
+    .picker :global(.kismet-fixture-stay-picker__fields) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .picker :global(.kismet-fixture-stay-picker__fields) label:nth-child(2) {
+        border-right: 1px solid var(--vr-border);
+    }
+
+    .picker :global(.kismet-fixture-stay-picker__fields) label:last-child {
+        grid-column: auto;
+        border-top: 0;
+    }
+}
+
+.picker[data-months='1'] :global(.kismet-fixture-stay-picker) {
+    max-width: 26rem;
+    margin-inline: auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+.picker[data-months='1'] :is(.note, .total) {
+    max-width: 26rem;
+    margin-inline: auto;
+}

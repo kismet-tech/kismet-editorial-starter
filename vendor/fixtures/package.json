@@ -1,0 +1,57 @@
+{
+  "name": "@kismet-tech/fixtures",
+  "version": "0.1.0-main.53c447cd",
+  "description": "Audited Kismet React fixtures for bookable product discovery and commerce surfaces.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./contracts": {
+      "types": "./dist/contracts.d.ts",
+      "import": "./dist/contracts.js",
+      "require": "./dist/contracts.cjs"
+    },
+    "./guest-checkout-processor-rails": {
+      "types": "./dist/guest-checkout-processor-rails.d.ts",
+      "import": "./dist/guest-checkout-processor-rails.js",
+      "require": "./dist/guest-checkout-processor-rails.cjs"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./guest.css": "./dist/guest.css",
+    "./private-checkout.css": "./dist/private-checkout.css",
+    "./guest-checkout.css": "./dist/guest-checkout.css",
+    "./booking-confirmation.css": "./dist/booking-confirmation.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "PROVIDER-ASSETS.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kismet-tech/kismet-elements.git",
+    "directory": "packages/fixtures"
+  },
+  "keywords": [
+    "kismet",
+    "fixtures",
+    "bookable-products",
+    "vacation-rentals",
+    "react"
+  ],
+  "author": "Kismet Technologies",
+  "license": "UNLICENSED",
+  "peerDependencies": {
+    "react": "^18.3 || ^19",
+    "react-dom": "^18.3 || ^19"
+  }
+}

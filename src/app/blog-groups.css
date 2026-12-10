@@ -1,0 +1,192 @@
+/* Blog and Group recipe presentation. Reference: Kismet-SDK/thoughts/ledgers/LEDGER-kismet-recipe-conformance.md. */
+.topic-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.2rem;
+}
+.topic-filter a,
+.pagination a {
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--line);
+    font-size: 0.78rem;
+}
+.topic-filter a[aria-current='page'],
+.pagination a[aria-current='page'] {
+    color: var(--white);
+    background: var(--ink);
+}
+.blog-grid,
+.group-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+.blog-card,
+.group-directory-card {
+    display: grid;
+    align-content: start;
+    min-height: 310px;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    background: var(--white);
+}
+.blog-card h2,
+.group-directory-card h2 {
+    margin: 1.3rem 0 1rem;
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+}
+.blog-card > p:not(.eyebrow),
+.group-directory-card > p:not(.eyebrow) {
+    color: var(--muted);
+}
+.blog-card .card-footer,
+.group-directory-card .card-footer {
+    align-self: end;
+    margin-top: 2rem;
+}
+.pagination {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+.article-detail-page > .kismet-recipe-guidance,
+.group-detail-recipe > .kismet-recipe-guidance {
+    width: min(1280px, calc(100% - 32px));
+    margin-inline: auto;
+}
+.group-hero {
+    padding-block: 100px;
+    color: var(--white);
+    background: var(--ink);
+}
+.group-hero .eyebrow {
+    color: #88b7ad;
+}
+.group-hero .lede {
+    color: #c5d1ce;
+}
+.results-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border-block: 1px solid var(--line);
+}
+.results-toolbar fieldset {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.results-toolbar legend {
+    margin-bottom: 0.5rem;
+    font-weight: 750;
+}
+.results-toolbar label {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+.results-toolbar select,
+.results-toolbar input[type='number'] {
+    min-height: 38px;
+    padding: 0.4rem;
+    border: 1px solid var(--line);
+    background: var(--white);
+}
+.results-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2rem;
+    align-items: start;
+}
+.results-map {
+    position: sticky;
+    top: 100px;
+    min-height: 460px;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    background: var(--mist);
+}
+.results-map h2 {
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+}
+.results-map a {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 0.2rem 0.6rem;
+    align-items: center;
+    padding-block: 0.75rem;
+    border-top: 1px solid color-mix(in srgb, var(--sea) 25%, transparent);
+}
+.results-map a span {
+    grid-row: 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    color: white;
+    background: var(--sea);
+    border-radius: 50%;
+}
+.results-map a small {
+    color: var(--muted);
+}
+.quick-view {
+    margin-top: 0.5rem;
+    padding: 0.8rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+.quick-view summary {
+    cursor: pointer;
+    font-weight: 750;
+}
+.quick-view p {
+    color: var(--muted);
+}
+.group-support {
+    padding-block: 90px;
+    background: var(--paper);
+}
+.support-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw;
+}
+.support-grid h2 {
+    margin-bottom: 2rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 900px) {
+    .blog-grid,
+    .group-directory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .results-layout,
+    .support-grid {
+        grid-template-columns: 1fr;
+    }
+    .results-map {
+        position: static;
+        min-height: auto;
+    }
+}
+@media (max-width: 620px) {
+    .blog-grid,
+    .group-directory-grid {
+        grid-template-columns: 1fr;
+    }
+    .results-toolbar,
+    .results-toolbar fieldset {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}

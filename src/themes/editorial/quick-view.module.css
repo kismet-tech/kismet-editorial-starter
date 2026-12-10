@@ -1,0 +1,8 @@
+.preview {
+    width: min(100%, 26rem);
+    margin-inline: auto;
+}
+
+.preview > [data-kismet-fixture='stay-results-grid'] {
+    grid-template-columns: minmax(0, 1fr);
+}

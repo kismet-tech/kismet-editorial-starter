@@ -1,0 +1,35 @@
+.heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    max-width: 80rem;
+    margin: 0 auto 1rem;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+}
+.heading h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0;
+}
+.heading p {
+    color: var(--vr-text-muted, #525252);
+    margin: 0.25rem 0 0;
+}
+.heading a {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+}
+.heading a:hover,
+.heading a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+@media (min-width: 1200px) {
+    .heading {
+        padding-inline: 0.5rem;
+    }
+}

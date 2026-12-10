@@ -1,0 +1,32 @@
+/*
+ * The starter's brand on the BookingConfirmation Fixture (KIS-23696). The Fixture reads
+ * --kbc-* tokens; this maps them to the starter's own colors and fonts, and tells it the
+ * header's height so the page fills exactly one screen below the header.
+ */
+.kismet-booking-confirmation.booking-confirmation-page {
+    --kbc-page-offset: var(--kismet-sticky-top, 74px);
+    --kbc-ink: var(--ink);
+    --kbc-muted: var(--muted);
+    --kbc-line: var(--line);
+    --kbc-accent: var(--sea);
+    --kbc-surface: var(--white);
+    --kbc-font-display: var(--font-display), Georgia, serif;
+    --kbc-font-text: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/*
+ * The page heading shown only to screen readers and crawlers while the status loads: the
+ * server cannot read the #statusToken hash, so its first HTML is the loading view, and the
+ * go-live check (F27) needs an <h1> there.
+ */
+.booking-confirmation-loading-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}

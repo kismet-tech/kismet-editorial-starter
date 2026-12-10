@@ -1,0 +1,72 @@
+.perks {
+    position: relative;
+    max-width: 100%;
+    color: var(--perk-accent, inherit);
+}
+.perks button,
+.rate button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    border: 0;
+    min-height: 44px;
+}
+.perks .trigger,
+.badge,
+.rate {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.perks .trigger {
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 0.5rem 0.9rem;
+    font-weight: 600;
+}
+.trigger svg {
+    display: block;
+}
+.list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    width: min(18rem, 80vw);
+    z-index: 10;
+    border-radius: 14px;
+    border: 1px solid #ddd;
+    background: var(--perk-surface, white);
+    box-shadow: 0 10px 26px #0001;
+    padding: 0.4rem;
+}
+.list button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+    padding: 0.6rem;
+    border-radius: 10px;
+}
+.list button:hover,
+.badge {
+    background: var(--perk-tint, #f2f2f2);
+}
+.rate {
+    font-size: 0.92rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+}
+.badge {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--perk-accent, #262626);
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+}
+.rate button {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 0;
+}

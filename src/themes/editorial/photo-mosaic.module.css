@@ -1,0 +1,51 @@
+.mosaic {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 0.4rem;
+    height: clamp(13rem, 40vw, 32rem);
+}
+.mosaic[data-single] {
+    grid-template-columns: minmax(0, 1fr);
+}
+.hero,
+.rail {
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: inherit;
+    min-height: 0;
+    min-width: 0;
+}
+.rail[data-columns='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rail[data-columns='2'] > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+.hero button,
+.rail button {
+    min-width: 0;
+    min-height: 0;
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #f1f1f1;
+    cursor: zoom-in;
+}
+.hero img,
+.rail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero button:focus-visible,
+.rail button:focus-visible {
+    z-index: 1;
+    outline-offset: -4px;
+}
+.all {
+    position: absolute;
+    right: clamp(0.5rem, 2vw, 1rem);
+    bottom: clamp(0.5rem, 2vw, 1rem);
+}

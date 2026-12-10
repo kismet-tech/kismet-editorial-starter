@@ -1,0 +1,102 @@
+{
+    "catalogVersion": "1.6.0",
+    "sdkMinimumVersion": "0.2.0-beta.1",
+    "sdkSourceCommit": "8368fad",
+    "recipes": [
+        {
+            "id": "form-submission",
+            "evidence": [
+                "src/app/contact/page.tsx",
+                "src/components/sample-enquiry.tsx",
+                "src/app/api/sample-enquiry/route.ts"
+            ]
+        },
+        { "id": "catalog-list", "evidence": ["src/app/page.tsx", "src/app/properties/page.tsx"] },
+        { "id": "rental-detail", "evidence": ["src/app/properties/[slug]/page.tsx"] },
+        { "id": "rental-reviews", "evidence": ["src/app/properties/[slug]/reviews/page.tsx"] },
+        {
+            "id": "ai-readable-site",
+            "evidence": ["src/app/llms.txt/route.ts", "src/app/robots.ts"]
+        },
+        { "id": "curated-groups", "evidence": ["src/app/page.tsx", "src/lib/kismet/data.ts"] },
+        { "id": "property-card", "evidence": ["src/components/cards.tsx"] },
+        { "id": "stay-search-form", "evidence": ["src/components/search-panel.tsx"] },
+        {
+            "id": "configured-checkout",
+            "evidence": [
+                "src/app/properties/[slug]/page.tsx",
+                "src/app/api/kismet/guest/booking-requests"
+            ]
+        },
+        { "id": "property-sharing", "evidence": ["src/app/properties/[slug]/page.tsx"] },
+        {
+            "id": "blog-index",
+            "evidence": ["src/app/blog/page.tsx", "src/components/blog-card.tsx"]
+        },
+        { "id": "blog-detail", "evidence": ["src/app/blog/[slug]/page.tsx"] },
+        {
+            "id": "group-index",
+            "evidence": ["src/app/groups/page.tsx", "src/components/group-card.tsx"]
+        },
+        { "id": "property-results", "evidence": ["src/components/property-results.tsx"] },
+        { "id": "group-detail", "evidence": ["src/app/groups/[slug]/page.tsx"] },
+        {
+            "id": "nightly-calendar",
+            "evidence": [
+                "src/app/properties/[slug]/page.tsx",
+                "src/components/nightly-calendar-strip.tsx"
+            ]
+        },
+        {
+            "id": "availability-search",
+            "evidence": [
+                "src/components/search-panel.tsx",
+                "src/app/properties/availability/page.tsx"
+            ]
+        },
+        {
+            "id": "semantic-search",
+            "evidence": ["src/components/search-panel.tsx", "src/app/properties/discover/page.tsx"]
+        },
+        { "id": "property-policies", "evidence": ["src/app/properties/[slug]/page.tsx"] },
+        {
+            "id": "before-you-book",
+            "evidence": ["src/app/properties/[slug]/page.tsx", "src/lib/kismet/data.ts"]
+        },
+        {
+            "id": "fixture-planning",
+            "evidence": ["src/app/about/page.tsx", "docs/kismet-sdk.llms.txt"]
+        },
+        {
+            "id": "headless-guest-auth",
+            "evidence": [
+                "src/app/account/sign-in/page.tsx",
+                "src/lib/kismet/auth.ts",
+                "src/app/api/kismet/auth"
+            ]
+        },
+        {
+            "id": "guest-account-and-saves",
+            "evidence": [
+                "src/app/account/page.tsx",
+                "src/components/guest-account-control.tsx",
+                "src/app/api/kismet/guest"
+            ]
+        },
+        {
+            "id": "test-booking-request",
+            "evidence": [
+                "src/components/stay-picker.tsx",
+                "src/app/api/kismet/guest/booking-requests"
+            ]
+        },
+        {
+            "id": "fixture-live-promotion",
+            "evidence": [
+                "src/app/about/page.tsx",
+                "src/lib/kismet/config.ts",
+                "src/lib/kismet/data.ts"
+            ]
+        }
+    ]
+}

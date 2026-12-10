@@ -1,0 +1,240 @@
+.card {
+    overflow: hidden;
+    background: var(--editorial-surface, #fff);
+    color: var(--editorial-ink, #171717);
+    border: 1px solid var(--editorial-border, #dedede);
+    border-radius: var(--product-card-radius, 0.75rem);
+}
+.media {
+    position: relative;
+    background: var(--editorial-wash, #f4f4f4);
+}
+.photos {
+    display: flex;
+    aspect-ratio: 4 / 3;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+.slide button,
+.slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.slide img {
+    object-fit: cover;
+}
+.slide button {
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+}
+.slide button:focus-visible {
+    outline-offset: -4px;
+}
+.photoControls {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    inset: 50% 1px auto;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.photoControls button {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--photo-action-foreground, white);
+    pointer-events: auto;
+    cursor: pointer;
+}
+.photoControls button::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    backdrop-filter: blur(4px);
+    background: var(--photo-action-background, rgb(0 0 0 / 25%));
+}
+.photoControls button:hover::before {
+    background: var(--photo-action-hover, rgb(0 0 0 / 35%));
+}
+.photoControls svg {
+    position: relative;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 60%));
+}
+.progress {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none;
+}
+.progress i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 60%);
+    opacity: 0.58;
+}
+.progress i[data-active] {
+    opacity: 1;
+    transform: scale(1.2);
+}
+.progress i[data-edge] {
+    transform: scale(0.7);
+}
+.progress[data-photo-indicator='counter'] {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    background: rgb(0 0 0 / 55%);
+    color: white;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+.media:has([data-badge-position='photo-bottom-left']) .progress {
+    left: auto;
+    right: 0.5rem;
+    transform: none;
+}
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.actions {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+}
+/* Keep the two 44px targets distinct, with 8px between the painted circles. */
+.actions button[data-size='icon']:has(+ button[data-size='icon']) {
+    --action-offset: 4px;
+}
+.actions button[data-size='icon'] + button[data-size='icon'] {
+    --action-offset: -4px;
+}
+.actions button[data-size='icon']::before,
+.actions button[data-size='icon'] svg {
+    translate: var(--action-offset, 0) 0;
+}
+@media (hover: hover) and (pointer: fine) {
+    .card:not(:hover):not(:has(:focus-visible)) :is(.actions, .photoControls) {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .card:not(:hover):not(:has(:focus-visible)) :is(.actions, .photoControls) :where(*) {
+        pointer-events: none;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .actions,
+    .photoControls {
+        transition: opacity 140ms ease;
+    }
+}
+.copy {
+    padding: 16px;
+}
+.copy h2 {
+    margin: 0 0 5px;
+    font-size: 18px;
+}
+.copy h2 button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.copy > p,
+.copy .category {
+    margin: 0 0 8px;
+    line-height: 1.45;
+    font-size: 14px;
+}
+.copy .category {
+    color: var(--editorial-muted, #525252);
+    font-size: 12px;
+}
+
+.heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    flex-wrap: wrap;
+}
+.heading > div {
+    flex: 1 1 7rem;
+}
+.copy h2 button:hover,
+.copy h2 button:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+}
+.badges li {
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 650;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.media .badges {
+    position: absolute;
+    left: 0.5rem;
+    max-width: calc(100% - 1rem);
+}
+.media .badges li {
+    background: var(--product-badge-photo-surface, rgb(0 0 0 / 70%));
+    color: var(--product-badge-photo-ink, white);
+}
+.media [data-badge-position='photo-top-left'] {
+    top: 0.5rem;
+    max-width: calc(100% - 6.25rem);
+}
+.media [data-badge-position='photo-bottom-left'] {
+    bottom: 0.5rem;
+    max-width: calc(100% - 6rem);
+}
+.heading .badges {
+    justify-content: end;
+    margin-left: auto;
+}
+.heading .badges li {
+    background: var(--product-badge-surface, #f0f0f0);
+    color: var(--product-badge-ink, #262626);
+}

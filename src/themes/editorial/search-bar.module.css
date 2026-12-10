@@ -1,0 +1,331 @@
+.searchButton {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.1rem;
+    border: 0;
+    border-radius: var(--editorial-radius, 0.25rem);
+    background: var(--editorial-accent, #171717);
+    color: var(--editorial-on-accent, #fff);
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.searchButton:hover {
+    background: var(--editorial-ink, #303030);
+}
+
+.search {
+    position: relative;
+    z-index: 2;
+    color: var(--editorial-ink, #171717);
+}
+
+.search:has(.calendar) {
+    z-index: 10;
+}
+
+.searchRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)) minmax(5.5rem, 0.7fr) auto;
+    min-height: 4.5rem;
+    align-items: stretch;
+    padding: 0.3rem;
+    border: 1px solid var(--editorial-border, #d4d4d4);
+    border-radius: var(--editorial-radius, 0.25rem);
+    background: var(--editorial-surface, #fff);
+}
+
+:global([data-kismet-photo-hero]) .searchRow {
+    border-color: transparent;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 16%);
+}
+
+.searchRow[data-ask] {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.searchField {
+    display: grid;
+    min-width: 0;
+    align-content: center;
+    gap: 0.2rem;
+    padding: 0.38rem 0.9rem;
+    border: 0;
+    border-inline-end: 1px solid var(--editorial-border, #d4d4d4);
+    background: transparent;
+    color: inherit;
+    text-align: start;
+    line-height: 1.35;
+}
+
+.searchField > span {
+    color: var(--editorial-muted, #525252);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.searchField select,
+.searchField input {
+    min-width: 0;
+    width: 100%;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.destinationField {
+    position: relative;
+    cursor: pointer;
+}
+
+.searchField .destinationSelect {
+    appearance: none;
+    padding-inline-end: 1.45rem;
+    cursor: pointer;
+}
+
+.destinationField::after {
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block-end: 25%;
+    width: 0.43rem;
+    height: 0.43rem;
+    border-block-end: 1.5px solid currentColor;
+    border-inline-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    pointer-events: none;
+    content: '';
+}
+
+.destinationField:dir(rtl)::after {
+    transform: rotate(-45deg);
+}
+
+.searchField:focus-within,
+.dateField:hover,
+.dateField[aria-expanded='true'],
+.destinationField:hover,
+.guestField:hover {
+    background: var(--editorial-wash, #f5f5f5);
+}
+
+.searchField:is(:focus-visible, :has(:focus-visible)),
+.searchActions button:focus-visible,
+.calendarActions button:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--editorial-accent, #171717);
+    outline-offset: -2px;
+    border-radius: var(--editorial-radius, 0.25rem);
+}
+
+.searchField :is(input, select):focus-visible {
+    outline: none;
+}
+
+@supports (appearance: base-select) and selector(select::picker(select)) {
+    .searchField .destinationSelect,
+    .destinationSelect::picker(select) {
+        appearance: base-select;
+    }
+
+    .destinationSelect::picker-icon {
+        display: none;
+    }
+
+    .destinationSelect::picker(select) {
+        min-inline-size: max(12rem, anchor-size(width));
+        max-inline-size: calc(100vi - 2rem);
+        max-block-size: min(18rem, 65dvh);
+        margin-block: 4px;
+        padding: 0.375rem;
+        border: 1px solid var(--editorial-border, #d4d4d4);
+        border-radius: var(--editorial-popover-radius, 1rem);
+        background: var(--editorial-surface, #fff);
+        color: var(--editorial-ink, #171717);
+        box-shadow: 0 18px 48px rgb(0 0 0 / 15%);
+    }
+
+    .destinationSelect option {
+        min-block-size: 44px;
+        padding: 0.45rem 0.65rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+    }
+
+    .destinationSelect option:is(:hover, :focus-visible, :checked) {
+        background: var(--editorial-wash, #f5f5f5);
+    }
+
+    .destinationSelect option:checked {
+        font-weight: 700;
+    }
+}
+
+.dateField {
+    position: relative;
+    padding-inline-end: 2rem;
+    cursor: pointer;
+}
+
+.dateField strong {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.dateField::after {
+    position: absolute;
+    inset-inline-end: 0.95rem;
+    bottom: 22%;
+    width: 12px;
+    height: 11px;
+    border: 1.25px solid var(--editorial-muted, #525252);
+    border-radius: 2px;
+    background: linear-gradient(
+        180deg,
+        transparent 2px,
+        var(--editorial-muted, #525252) 2px 3px,
+        transparent 3px
+    );
+    content: '';
+}
+
+.guestField,
+.askField {
+    border-inline-end: 0;
+}
+
+.searchActions {
+    display: flex;
+    align-items: stretch;
+    gap: 0.4rem;
+}
+
+.askButton {
+    display: grid;
+    place-items: center;
+    min-width: 48px;
+    min-height: 44px;
+    border: 1px solid var(--editorial-border, #d4d4d4);
+    border-radius: var(--editorial-radius, 0.25rem);
+    background: var(--editorial-wash, #fff);
+    color: var(--editorial-accent, #171717);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.askButton[aria-pressed='true'],
+.askButton:hover {
+    border-color: var(--editorial-accent, #171717);
+}
+
+.searchButton {
+    min-width: 6.45rem;
+}
+
+.calendar {
+    position: absolute;
+    z-index: 20;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    width: min(42rem, 100%);
+    max-height: min(85dvh, 34rem);
+    overflow-y: auto;
+    padding: 0.75rem;
+    border: 1px solid var(--editorial-border, #d4d4d4);
+    border-radius: var(--editorial-popover-radius, 1rem);
+    background: var(--editorial-surface, #fff);
+    box-shadow: 0 18px 48px rgb(0 0 0 / 15%);
+}
+
+.calendar:focus {
+    outline: 2px solid var(--editorial-accent, #171717);
+    outline-offset: -2px;
+}
+
+.search .calendar :global(.kismet-scope) {
+    --vr-bg: var(--editorial-surface, #fff);
+    --vr-surface: var(--editorial-wash, #f5f5f5);
+    --vr-border: var(--editorial-border, #d4d4d4);
+    --vr-text: var(--editorial-ink, #171717);
+    --vr-text-muted: var(--editorial-muted, #525252);
+    --vr-primary: var(--editorial-accent, #171717);
+    --vr-primary-contrast: var(--editorial-on-accent, #fff);
+    --vr-primary-soft: var(--editorial-wash, #ededed);
+    --vr-focus-ring: var(--editorial-accent, #171717);
+}
+
+.calendar h3 {
+    margin: 0 0 0.75rem;
+    font: 650 0.95rem / 1.35 var(--editorial-body, system-ui, sans-serif);
+}
+
+.calendarActions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.calendarActions button {
+    min-height: 44px;
+    padding: 0 0.65rem;
+    border: 0;
+    background: transparent;
+    color: var(--editorial-accent, #171717);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .searchRow,
+    .searchRow[data-ask] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .searchField {
+        min-height: 48px;
+        padding: 0.3rem 0.65rem;
+    }
+
+    .destinationField,
+    .dateField:first-of-type {
+        border-bottom: 1px solid var(--editorial-border, #d4d4d4);
+    }
+
+    .dateField:first-of-type {
+        border-inline-end: 0;
+    }
+
+    .askField,
+    .searchActions {
+        grid-column: 1 / -1;
+    }
+
+    .searchActions {
+        margin-top: 0.3rem;
+    }
+
+    .searchButton {
+        flex: 1;
+    }
+
+    .calendar {
+        position: fixed;
+        inset: auto 8px max(16px, env(safe-area-inset-bottom));
+        width: min(26.25rem, calc(100% - 16px));
+        margin-inline: auto;
+        box-shadow:
+            0 14px 42px rgb(0 0 0 / 25%),
+            0 0 0 100vmax rgb(0 0 0 / 42%);
+    }
+}

@@ -1,0 +1,153 @@
+/* Scoped guest chrome. Inherits the same --vr-* theme contract as the stay fixtures. */
+.kismet-guest-trigger,.kismet-guest-overlay,.kismet-guest-options{font-family:var(--vr-font-body,inherit);color:var(--vr-text,inherit);font-size:14px;line-height:1.5;box-sizing:border-box}
+.kismet-guest-overlay *,.kismet-guest-options *{box-sizing:border-box}
+.kismet-guest-trigger{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px;border:0;border-radius:var(--vr-radius-md,0.5rem);background:var(--kismet-guest-trigger-background,transparent);color:var(--kismet-guest-trigger-color,inherit);cursor:pointer;font:inherit;font-weight:500;white-space:nowrap}
+.kismet-guest-trigger svg{width:18px;height:18px;flex-shrink:0}
+.kismet-guest-trigger:disabled{opacity:.6;cursor:wait}
+.kismet-guest-overlay{border:0;padding:0;background:var(--vr-background,#fff);color:var(--vr-text,inherit);box-shadow:var(--vr-shadow-lg,0 24px 100px #0003);max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:auto}
+.kismet-guest-overlay::backdrop{background:rgb(25 30 24 / 45%);backdrop-filter:blur(3px)}
+.kismet-guest-login{width:440px;border-radius:var(--vr-radius-lg,0.75rem);margin:auto}
+.kismet-guest-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-bottom:1px solid var(--vr-border,#e3e5e3)}
+.kismet-guest-heading h2{margin:0;font-family:var(--vr-font-heading,inherit);font-size:22px;letter-spacing:.08em;font-weight:400;text-transform:uppercase}
+.kismet-guest-close{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;border:1px solid var(--vr-border,#e3e5e3);border-radius:50%;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer;padding:0}
+.kismet-guest-login iframe{display:block;width:100%;height:min(590px,calc(100dvh - 125px));border:0;background:var(--vr-background,#fff)}
+.kismet-guest-options{padding:30px 28px;text-align:center;background:var(--vr-background,#fff)}
+.kismet-guest-eyebrow{margin:0 0 9px;font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--vr-text-muted,#5f665f)}
+.kismet-guest-options h2{margin:12px 0 16px;font-family:var(--vr-font-heading,inherit);font-size:38px;line-height:1.12;font-weight:400;letter-spacing:-.025em;color:inherit}
+.kismet-guest-options>p:not(.kismet-guest-eyebrow){margin:0 auto 20px;max-width:320px;color:var(--vr-text-muted,#5f665f);font-size:13px;line-height:1.65}
+.kismet-guest-methods{display:grid;gap:10px;margin:26px 0 20px}
+.kismet-guest-methods button,.kismet-guest-secondary{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;border:1px solid var(--vr-border,#e3e5e3);border-radius:var(--vr-radius-md,0.5rem);background:var(--vr-background,#fff);color:inherit;font:inherit;font-weight:500;cursor:pointer;padding:12px}
+.kismet-guest-methods button:hover:not(:disabled),.kismet-guest-secondary:hover{background:var(--vr-surface,#f4f5f0)}
+.kismet-guest-methods button:disabled{opacity:.45;cursor:not-allowed}
+.kismet-guest-method-icon{position:absolute;left:18px;display:grid;place-items:center;width:24px;font-size:20px;font-weight:600}
+.kismet-guest-options .kismet-guest-footnote{font-size:10px;line-height:1.7;margin-top:22px;margin-bottom:0;color:var(--vr-text-muted,#5f665f)}
+.kismet-guest-notice{padding:12px 16px;margin:12px 24px;border:1px solid var(--vr-border,#e3e5e3);border-radius:var(--vr-radius-md,0.5rem);background:var(--vr-surface,#f4f5f0);font-size:12px;color:var(--vr-text-muted,#5f665f)}
+.kismet-guest-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:470px;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0;flex-direction:column}
+.kismet-guest-drawer[open]{display:flex}
+.kismet-guest-drawer .kismet-guest-heading{border-bottom:0;padding-bottom:12px}
+.kismet-guest-welcome{display:flex;align-items:center;gap:16px;padding:12px 26px 28px}
+.kismet-guest-avatar{display:grid;place-items:center;flex-shrink:0;width:52px;height:52px;background:var(--vr-surface,#eef0e7);border:1px solid var(--vr-border,#e3e5e3);border-radius:50%;font-family:var(--vr-font-heading,inherit);font-size:24px}
+.kismet-guest-welcome h2{font-family:var(--vr-font-heading,inherit);font-size:27px;font-weight:400;line-height:1.2;margin:0 0 5px;color:inherit}
+.kismet-guest-welcome p{margin:0;color:var(--vr-text-muted,#5f665f);font-size:12px}
+.kismet-guest-welcome .kismet-guest-eyebrow{font-size:9px;margin-bottom:7px}
+.kismet-guest-tabs{display:flex;padding:0 24px;border-bottom:1px solid var(--vr-border,#e3e5e3);gap:24px}
+.kismet-guest-tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:12px 0;color:var(--vr-text-muted,#5f665f);font:inherit;font-size:12px;cursor:pointer}
+.kismet-guest-tabs button[aria-current]{border-bottom-color:var(--vr-accent,#3f4237);color:var(--vr-text,inherit);font-weight:600}
+.kismet-guest-content{flex:1;overflow:auto;padding:26px}
+.kismet-guest-content h3{font-family:var(--vr-font-heading,inherit);font-size:23px;line-height:1.3;font-weight:400;margin:0 0 8px;color:inherit}
+.kismet-guest-content>p{font-size:12px;color:var(--vr-text-muted,#5f665f);margin:0 0 24px}
+.kismet-guest-content ul{list-style:none;margin:0;padding:0}
+.kismet-guest-content li{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--vr-border,#e3e5e3);padding:18px 0}
+.kismet-guest-content li>div{display:grid;gap:5px}
+.kismet-guest-content li a,.kismet-guest-content li strong{font-weight:500;color:inherit;font-size:14px;text-decoration:none}
+.kismet-guest-content small{display:block;font-size:11px;color:var(--vr-text-muted,#5f665f)}
+.kismet-guest-empty{text-align:center;background:var(--vr-surface,#f6f7f2);border:1px solid var(--vr-border,#e3e5e3);border-radius:var(--vr-radius-lg,0.75rem);padding:32px 24px;margin-top:24px}
+.kismet-guest-empty>span{font-size:34px;font-family:Arial,sans-serif;color:var(--vr-text-muted,#5f665f)}
+.kismet-guest-empty h4{font-family:var(--vr-font-heading,inherit);font-size:22px;font-weight:400;margin:8px 0}
+.kismet-guest-empty p{font-size:12px;color:var(--vr-text-muted,#5f665f);margin:0 0 22px}
+.kismet-guest-empty button{width:100%;padding:13px;border:0;border-radius:var(--vr-radius-md,0.5rem);background:var(--vr-accent,#3f4237);color:var(--vr-on-accent,#fff);font:inherit;font-size:12px;cursor:pointer}
+.kismet-guest-content dl{margin:24px 0}.kismet-guest-content dl>div{padding:16px 0;border-bottom:1px solid var(--vr-border,#e3e5e3)}
+.kismet-guest-content dt{color:var(--vr-text-muted,#5f665f);font-size:11px;margin-bottom:5px}.kismet-guest-content dd{margin:0;font-size:13px;overflow-wrap:anywhere}
+.kismet-guest-drawer-footer{display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-top:1px solid var(--vr-border,#e3e5e3);font-size:10px;color:var(--vr-text-muted,#5f665f)}
+.kismet-guest-text-button{border:0;background:transparent;color:inherit;font:inherit;font-size:11px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
+/* KIS-22622: footer Sign out is an outlined pill. */
+.kismet-guest-sign-out{border:1px solid currentColor;border-radius:999px;background:transparent;color:var(--vr-text,inherit);font:inherit;font-size:16px;line-height:1.2;text-decoration:none;cursor:pointer;padding:10px 20px}
+.kismet-guest-overlay button:disabled{opacity:.5;cursor:not-allowed}.kismet-guest-overlay button:disabled[aria-busy="true"]{cursor:wait}.kismet-guest-overlay button:focus-visible,.kismet-guest-trigger:focus-visible,.kismet-guest-options button:focus-visible{outline:2px solid var(--vr-focus,var(--vr-accent,#3f4237));outline-offset:4px}
+@media(max-width:480px){.kismet-guest-login{max-width:calc(100vw - 20px)}.kismet-guest-options{padding:24px}.kismet-guest-content{padding:22px}.kismet-guest-welcome{padding:12px 22px 24px}}
+
+.kismet-guest-brand-logo{display:block;max-width:128px;width:auto;height:38px;object-fit:contain;object-position:left center}
+.kismet-guest-account-slot{display:inline-flex;align-items:center}
+.kismet-guest-method-icon img{display:block;object-fit:contain;width:20px;height:20px;background:#fff}
+
+.kismet-guest-options h2{text-transform:none}.kismet-guest-overlay p{font-family:var(--vr-font-body,inherit)}
+.kismet-guest-method-icon img[data-provider="apple"]{width:32px;height:32px;max-width:none}
+.kismet-guest-methods button[data-provider="google"]{font-family:'Google Sans',Arial,sans-serif;background:#fff;color:#1f1f1f}
+
+.kismet-guest-auth-page {
+  width: min(100% - 32px, 480px);
+  margin: 8vh auto;
+  border: 1px solid var(--vr-border, #e3e5e3);
+  border-radius: var(--vr-radius-lg, 0.75rem);
+  background: var(--vr-background, #fff);
+  box-shadow: var(--vr-shadow-lg, 0 24px 80px #0001);
+  color: var(--vr-text, #222);
+  font: 14px/1.6 var(--vr-font-body, Arial, sans-serif);
+}
+.kismet-guest-auth-page h1 {
+  font: 400 42px/1.1 var(--vr-font-heading, inherit);
+  letter-spacing: -0.035em;
+  margin: 24px 0;
+}
+.kismet-guest-auth-page form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  text-align: left;
+}
+.kismet-guest-auth-page label {
+  display: grid;
+  gap: 6px;
+}
+.kismet-guest-auth-page input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--vr-border, #aaa);
+  border-radius: var(--vr-radius-md, 4px);
+  font: inherit;
+  color: inherit;
+  background: var(--vr-background, #fff);
+}
+.kismet-guest-auth-page button[type="submit"] {
+  padding: 14px;
+  border: 0;
+  border-radius: var(--vr-radius-md, 4px);
+  font: inherit;
+  color: var(--vr-on-accent, #fff);
+  background: var(--vr-accent, #333);
+  cursor: pointer;
+}
+.kismet-guest-auth-page button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.kismet-guest-auth-page input:focus-visible {
+  outline: 2px solid var(--vr-accent, #333);
+  outline-offset: 3px;
+}
+.kismet-guest-powered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 24px 24px;
+  font-size: 12px;
+}
+.kismet-guest-powered img {
+  object-fit: contain;
+}
+
+.kismet-guest-content li.kismet-guest-saved-property{align-items:flex-start;justify-content:flex-start;gap:14px}
+.kismet-guest-saved-image{display:block;flex:0 0 88px;width:88px;height:88px;border-radius:var(--vr-radius-md,8px);object-fit:cover;background:var(--vr-surface,#f4f5f0)}
+.kismet-guest-saved-placeholder{display:grid;place-items:center;color:var(--vr-text-muted,#5f665f)}
+.kismet-guest-saved-details{min-width:0;flex:1;overflow-wrap:anywhere}
+.kismet-guest-saved-details .kismet-guest-text-button{justify-self:start}
+.kismet-guest-saved-details .kismet-guest-saved-price{font-weight:600;color:inherit}
+.kismet-guest-content .kismet-guest-saved-reprice{font-size:11px;text-decoration:underline}
+.kismet-guest-wallet{width:440px;border-radius:var(--vr-radius-lg,0.75rem);margin:auto}
+.kismet-guest-wallet iframe{display:block;width:100%;height:min(640px,calc(100dvh - 125px));border:0;background:var(--vr-background,#fff)}
+.kismet-guest-wallet-frame{padding:24px 28px 20px}
+.kismet-guest-wallet-frame h2{margin:8px 0 16px}
+.kismet-guest-wallet-element{min-height:180px;margin:0 0 16px}
+.kismet-guest-wallet-consent{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;line-height:1.5;color:var(--vr-text-muted,#5f665f);margin:0 0 16px}
+.kismet-guest-wallet-consent a{color:inherit;text-decoration:underline}
+.kismet-guest-wallet-consent input{margin-top:3px;flex:none}
+.kismet-guest-wallet-consent span{white-space:pre-line}
+/* Frame page (Kismet origin): the page itself carries the theme's background and text so the Stripe element sits on the same surface as the drawer. */
+.kismet-guest-wallet-page{min-height:100dvh;background:var(--vr-background,#fff);color:var(--vr-text,#222);font-family:var(--vr-font-body,inherit)}
+.kismet-guest-wallet-frame{max-width:480px;margin:0 auto}
+/* The frame's heading is centered; the brand logo above it sits on the same axis. */
+.kismet-guest-wallet-frame .kismet-guest-brand-logo{margin:0 auto;object-position:center}
+.kismet-guest-wallet-consent input{accent-color:var(--vr-accent,#3f4237);width:16px;height:16px}
+.kismet-guest-options .kismet-guest-primary{border-color:transparent;background:var(--vr-accent,#3f4237);color:var(--vr-on-accent,#fff)}
+.kismet-guest-options .kismet-guest-primary:hover:not(:disabled){background:var(--vr-accent,#3f4237);filter:brightness(.92)}
+@media(max-width:480px){.kismet-guest-wallet{max-width:calc(100vw - 20px)}.kismet-guest-wallet-frame{padding:20px}}

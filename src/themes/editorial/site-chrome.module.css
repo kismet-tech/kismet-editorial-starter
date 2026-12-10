@@ -1,0 +1,30 @@
+.site header,
+.site footer {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    justify-content: space-between;
+    padding: 1rem 0;
+    flex-wrap: wrap;
+}
+.site header {
+    border-bottom: 1px solid #ddd;
+}
+.site footer {
+    border-top: 1px solid #ddd;
+}
+.brand {
+    font: 600 1.65rem / 1.15 var(--site-wordmark-font, system-ui, sans-serif);
+}
+.site nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.site a {
+    color: inherit;
+    text-decoration: none;
+}
+.site a:hover {
+    text-decoration: underline;
+}

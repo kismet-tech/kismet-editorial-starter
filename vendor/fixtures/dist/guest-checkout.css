@@ -1,0 +1,1070 @@
+/* Private checkout uses the existing guest/checkout tokens; no global resets. */
+.kismet-private-checkout {
+  --pc-ink: var(--kg-ink, var(--vr-text, #242629));
+  --pc-muted: var(--kg-muted, var(--vr-text-muted, #62666c));
+  --pc-line: var(--kg-line, var(--vr-border, #dedfe2));
+  --pc-paper: var(--kg-paper, var(--vr-background, #fff));
+  --pc-radius: var(--kg-radius-control, 8px);
+  font-family: var(--kg-font, var(--vr-font-body, Arial, sans-serif));
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--pc-ink);
+  background: var(--pc-paper);
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+}
+.kismet-private-checkout * {
+  box-sizing: border-box;
+}
+.kismet-private-checkout h1,
+.kismet-private-checkout h2,
+.kismet-private-checkout h3,
+.kismet-private-checkout p {
+  margin: 0;
+}
+.kismet-private-checkout h1 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+.kismet-private-checkout h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.kismet-private-checkout h3 {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.kismet-private-checkout button,
+.kismet-private-checkout input {
+  font: inherit;
+  color: inherit;
+}
+.kismet-private-checkout a,
+.kismet-private-checkout .pc-link {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.kismet-private-checkout :focus-visible {
+  outline: 2px solid var(--pc-ink);
+  outline-offset: 4px;
+}
+.kismet-private-checkout .pc-container {
+  width: 100%;
+  max-width: 1184px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+.kismet-private-checkout .pc-header {
+  border-bottom: 1px solid var(--pc-line);
+}
+.kismet-private-checkout .pc-header-inner {
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 20px;
+}
+.kismet-private-checkout .pc-header a {
+  font-size: 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.kismet-private-checkout .pc-brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.kismet-private-checkout .kismet-guest-brand-logo {
+  height: 32px;
+  max-width: 140px;
+  object-fit: contain;
+}
+.kismet-private-checkout .pc-cross {
+  color: var(--pc-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+.kismet-private-checkout .pc-kismet {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.7px;
+}
+.kismet-private-checkout .pc-kismet img {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.kismet-private-checkout .pc-intro {
+  padding-block: 36px 28px;
+}
+.kismet-private-checkout .pc-intro p {
+  color: var(--pc-muted);
+  margin-top: 8px;
+}
+.kismet-private-checkout .pc-identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.kismet-private-checkout .pc-identity strong {
+  font-weight: 500;
+}
+.kismet-private-checkout .pc-link {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 10px 0;
+  min-height: 44px;
+  text-align: left;
+}
+.kismet-private-checkout .pc-grid {
+  display: flow-root;
+}
+.kismet-private-checkout .pc-grid > * {
+  min-width: 0;
+}
+.kismet-private-checkout .pc-status:empty {
+  display: none;
+}
+.kismet-private-checkout .pc-property {
+  border: 1px solid var(--pc-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.kismet-private-checkout .pc-property-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+}
+.kismet-private-checkout .pc-property-body {
+  padding: 24px;
+}
+.kismet-private-checkout .pc-property h2 {
+  font-size: 20px;
+  margin: 8px 0;
+}
+.kismet-private-checkout .pc-eyebrow {
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-property-body > p:not(.pc-eyebrow) {
+  font-size: 14px;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-dates {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--pc-line);
+}
+.kismet-private-checkout dt {
+  color: var(--pc-muted);
+}
+.kismet-private-checkout dd {
+  margin: 0;
+  font-weight: 500;
+}
+.kismet-private-checkout .pc-dates dt {
+  font-size: 14px;
+}
+.kismet-private-checkout .pc-guest {
+}
+.kismet-private-checkout .pc-summary {
+  border: 1px solid var(--pc-line);
+  border-radius: 12px;
+  padding: 24px;
+}
+.kismet-private-checkout .pc-payment {
+}
+.kismet-private-checkout .pc-policies {
+  border-top: 1px solid var(--pc-line);
+  padding-top: 28px;
+}
+.kismet-private-checkout .pc-section > h2 {
+  margin-bottom: 20px;
+}
+.kismet-private-checkout .pc-section > h3 {
+  margin: 16px 0 8px;
+}
+.kismet-private-checkout .pc-section > p {
+  margin-bottom: 16px;
+}
+.kismet-private-checkout fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.kismet-private-checkout .pc-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+}
+.kismet-private-checkout .pc-fields label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  min-width: 0;
+}
+.kismet-private-checkout input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--pc-radius);
+  padding: 12px;
+  background: var(--pc-paper);
+  font-size: 16px;
+}
+.kismet-private-checkout input[readonly] {
+  background: var(--vr-surface, #f6f6f5);
+}
+.kismet-private-checkout .pc-wide {
+  grid-column: 1/-1;
+}
+.kismet-private-checkout .pc-muted {
+  font-size: 14px;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-price-lines {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 8px;
+}
+.kismet-private-checkout .pc-price-lines > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.kismet-private-checkout .pc-price-lines dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  max-width: 65%;
+  overflow-wrap: anywhere;
+}
+.kismet-private-checkout .pc-price-lines .pc-total {
+  padding-top: 18px;
+  border-top: 1px solid var(--pc-line);
+  font-size: 18px;
+}
+.kismet-private-checkout .pc-total dt,
+.kismet-private-checkout .pc-total dd {
+  font-weight: 600;
+  color: var(--pc-ink);
+}
+.kismet-private-checkout .pc-total span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-schedule {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--pc-line);
+}
+.kismet-private-checkout .pc-schedule p {
+  margin-top: 16px;
+}
+.kismet-private-checkout .pc-payment-slot {
+  border: 1px solid var(--pc-line);
+  border-radius: 12px;
+  padding: 24px;
+}
+.kismet-private-checkout .pc-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.kismet-private-checkout .pc-consent input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 4px 0;
+  accent-color: var(--pc-ink);
+}
+.kismet-private-checkout .pc-notice {
+  border: 1px solid var(--pc-line);
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--vr-surface, #f7f7f5);
+}
+.kismet-private-checkout .pc-notice h2 {
+  font-size: 20px;
+}
+.kismet-private-checkout .pc-notice p,
+.kismet-private-checkout .pc-notice button {
+  margin-top: 12px;
+}
+.kismet-private-checkout .pc-success {
+  background: #f2f6f1;
+}
+.kismet-private-checkout .pc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--pc-radius);
+  padding: 12px 20px;
+  background: var(--pc-ink);
+  color: var(--pc-paper);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.4;
+}
+.kismet-private-checkout .pc-button:disabled {
+  background: var(--kg-disabled-paper, #e9e9e9);
+  color: var(--kg-disabled-ink, #777);
+  cursor: not-allowed;
+}
+.kismet-private-checkout .pc-paybar {
+  position: fixed;
+  z-index: 30;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding-block: 16px max(16px, env(safe-area-inset-bottom));
+  background: var(--pc-paper);
+  border-top: 1px solid var(--pc-line);
+}
+.kismet-private-checkout .pc-paybar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.kismet-private-checkout .pc-paybar strong {
+  display: block;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.kismet-private-checkout .pc-paybar span,
+.kismet-private-checkout .pc-paybar p {
+  font-size: 14px;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-pay {
+  border-radius: 999px;
+  font-size: 18px;
+  max-width: 360px;
+  min-width: 280px;
+}
+.kismet-private-checkout .pc-authorized {
+  padding-bottom: calc(var(--pc-bar-height, 160px) + 24px);
+}
+.kismet-private-checkout .pc-complete {
+  padding-bottom: 0;
+}
+.kismet-private-checkout .pc-authorized input {
+  scroll-margin-block: 100px 220px;
+}
+.kismet-private-checkout .pc-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 24px 180px;
+  margin-top: 48px;
+  border-top: 1px solid var(--pc-line);
+  font-size: 14px;
+  color: var(--pc-muted);
+}
+.kismet-private-checkout .pc-attribution {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.kismet-private-checkout .pc-sign-in {
+  max-width: 440px;
+  margin-bottom: 80px;
+}
+.kismet-private-checkout .pc-sign-in .kismet-guest-options {
+  padding: 0;
+  text-align: left;
+}
+.kismet-private-checkout .pc-sign-in .kismet-guest-methods {
+  margin: 0;
+  gap: 12px;
+}
+.kismet-private-checkout .pc-sign-in .kismet-guest-methods button {
+  font-size: 16px;
+  min-height: 52px;
+}
+.kismet-private-checkout
+  .pc-sign-in
+  .kismet-guest-methods
+  button
+  span:last-child {
+  padding-inline: 32px;
+}
+.kismet-private-checkout .pc-loading {
+  display: grid;
+  gap: 20px;
+  min-height: 400px;
+}
+.kismet-private-checkout .pc-loading div {
+  height: 56px;
+  background: #f4f4f3;
+  border-radius: 8px;
+  max-width: 680px;
+}
+.kismet-private-checkout .pc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 1023px) {
+  .kismet-private-checkout .pc-container {
+    max-width: 728px;
+    padding-inline: 24px;
+  }
+  .kismet-private-checkout .pc-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .kismet-private-checkout .pc-grid > * {
+    width: 100%;
+  }
+  .kismet-private-checkout .pc-status {
+    order: -1;
+  }
+  .kismet-private-checkout .pc-property-image {
+    aspect-ratio: 2.3;
+  }
+  .kismet-private-checkout .pc-dates {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kismet-private-checkout .pc-property-body {
+    padding: 20px;
+  }
+  .kismet-private-checkout .pc-pay {
+    min-width: 0;
+    width: 48%;
+    flex-shrink: 0;
+  }
+  .kismet-private-checkout .pc-header-inner {
+    min-height: 80px;
+  }
+}
+@media (max-width: 480px) {
+  .kismet-private-checkout .pc-container {
+    padding-inline: 16px;
+  }
+  .kismet-private-checkout h1 {
+    font-size: 28px;
+  }
+  .kismet-private-checkout .pc-intro {
+    padding-block: 28px 24px;
+  }
+  .kismet-private-checkout .pc-header-inner {
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .kismet-private-checkout .pc-header a {
+    font-size: 12px;
+    max-width: 92px;
+  }
+  .kismet-private-checkout .pc-brand {
+    font-size: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .kismet-private-checkout .pc-kismet {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .kismet-private-checkout .pc-kismet img {
+    width: 22px;
+    height: 22px;
+  }
+  .kismet-private-checkout .pc-property-body,
+  .kismet-private-checkout .pc-summary,
+  .kismet-private-checkout .pc-payment-slot {
+    padding: 16px;
+  }
+  .kismet-private-checkout .pc-fields {
+    grid-template-columns: 1fr;
+  }
+  .kismet-private-checkout .pc-paybar-inner {
+    gap: 12px;
+    align-items: center;
+  }
+  .kismet-private-checkout .pc-pay {
+    font-size: 17px;
+    padding: 12px;
+  }
+  .kismet-private-checkout .pc-paybar strong {
+    font-size: 20px;
+  }
+  .kismet-private-checkout .pc-paybar p {
+    font-size: 12px;
+  }
+  .kismet-private-checkout .pc-dates {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kismet-private-checkout .pc-notice {
+    animation: pc-appear 140ms ease-out;
+  }
+  @keyframes pc-appear {
+    from {
+      opacity: 0.6;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+/* Let the native mobile keyboard keep the focused field visible. */
+@media (max-width: 767px) {
+  .kismet-private-checkout:has(input:not([type="checkbox"]):focus) .pc-paybar {
+    position: static;
+    margin-top: 24px;
+  }
+  .kismet-private-checkout:has(input:not([type="checkbox"]):focus)
+    .pc-authorized {
+    padding-bottom: 0;
+  }
+}
+
+/* Independent desktop columns retain the mobile reading order in the DOM.
+   Right-hand cards must not stretch the rows containing guest/payment fields. */
+@media (min-width: 1024px) {
+  .kismet-private-checkout .pc-grid {
+    display: flow-root;
+  }
+  .kismet-private-checkout .pc-grid > .pc-property,
+  .kismet-private-checkout .pc-grid > .pc-summary {
+    float: right;
+    clear: right;
+    width: calc((100% - 32px) / 3);
+    margin: 0 0 28px 32px;
+  }
+  .kismet-private-checkout .pc-grid > .pc-status,
+  .kismet-private-checkout .pc-grid > .pc-guest,
+  .kismet-private-checkout .pc-grid > .pc-payment,
+  .kismet-private-checkout .pc-grid > .pc-policies {
+    width: calc((100% - 32px) * 2 / 3);
+    margin-bottom: 28px;
+  }
+}
+
+/* Saved payment method: one quiet card row and secondary actions. */
+.kismet-private-checkout .pc-wallet fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 4px;
+}
+.kismet-private-checkout .pc-wallet-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 18px 16px;
+  border: 1px solid var(--pc-line);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--pc-paper);
+}
+.kismet-private-checkout .pc-wallet-card:has(input:checked) {
+  border-color: var(--pc-ink);
+}
+.kismet-private-checkout .pc-wallet-card input {
+  margin: 0;
+  flex-shrink: 0;
+}
+.kismet-private-checkout .pc-wallet-card-icon {
+  color: var(--pc-muted);
+  flex-shrink: 0;
+}
+.kismet-private-checkout .pc-wallet-card-description strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+.kismet-private-checkout .pc-wallet-card-description small {
+  display: block;
+  color: var(--pc-muted);
+  margin-top: 4px;
+  font-size: 13px;
+}
+.kismet-private-checkout .pc-wallet .pc-link {
+  margin-left: 0;
+  font-size: 14px;
+}
+.kismet-private-checkout .pc-wallet-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 6px;
+}
+.kismet-private-checkout .pc-wallet-stripe {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--pc-muted);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.kismet-private-checkout .pc-wallet-stripe > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.kismet-private-checkout .pc-wallet-stripe svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.kismet-private-checkout .pc-payment-slot:has(.pc-wallet) {
+  border: 0;
+  padding: 0;
+}
+.kismet-private-checkout .pc-wallet input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pc-ink);
+}
+
+.kismet-private-checkout .pc-brand picture { display: flex; align-items: center; }
+.kismet-private-checkout .pc-paybar p:empty { display: none; }
+/*
+ * GuestCheckout layout (Linear KIS-23585, "Build order" part 2).
+ * The root carries both `kismet-private-checkout` and `kismet-guest-checkout`,
+ * so the shared `pc-*` tokens, type, inputs, buttons and notices apply
+ * (private-checkout.css). This file adds only the one-page layout from the
+ * drawing: the reservation card on the left, a stack of boxes on the right.
+ * The package ships both files as one `guest-checkout.css`.
+ */
+.kismet-private-checkout.kismet-guest-checkout {
+  --gc-surface: var(--kg-surface, var(--vr-surface, #f7f6f2));
+  --gc-card-radius: var(--kg-radius-card, 20px);
+  --gc-accent: var(--kg-accent, var(--vr-accent, var(--pc-ink)));
+  --gc-accent-ink: var(--kg-accent-ink, var(--pc-paper));
+  /* The Fixture sits inside the site's own page; it is not a full screen. */
+  min-height: 0;
+  background: var(--gc-surface);
+}
+.kismet-guest-checkout .gc-container {
+  width: 100%;
+  max-width: 1184px;
+  margin-inline: auto;
+  padding: 48px 32px 64px;
+}
+.kismet-guest-checkout .gc-heading {
+  font-family: var(--kg-font-heading, var(--vr-font-heading, inherit));
+  font-size: 44px;
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+.kismet-guest-checkout .gc-heading:focus-visible {
+  outline-offset: 8px;
+}
+.kismet-guest-checkout h2 {
+  font-family: var(--kg-font-heading, var(--vr-font-heading, inherit));
+  font-weight: 500;
+}
+.kismet-guest-checkout .gc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 40px;
+  align-items: start;
+}
+.kismet-guest-checkout .gc-column {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.kismet-guest-checkout .gc-card {
+  border: 1px solid var(--pc-line);
+  border-radius: var(--gc-card-radius);
+  background: var(--pc-paper);
+  padding: 28px;
+  min-width: 0;
+}
+.kismet-guest-checkout .gc-card > h2 {
+  margin-bottom: 16px;
+}
+.kismet-guest-checkout .gc-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.kismet-guest-checkout .gc-reservation {
+  padding: 0;
+  overflow: hidden;
+  position: sticky;
+  top: 24px;
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.35);
+}
+.kismet-guest-checkout .gc-reservation-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.kismet-guest-checkout .gc-reservation-body {
+  display: grid;
+  gap: 6px;
+  padding: 24px 28px 28px;
+}
+.kismet-guest-checkout .gc-unit-facts {
+  margin: 0;
+  font-size: 14px;
+}
+/* Check-in and check-out side by side, each under its own small label. */
+.kismet-guest-checkout .gc-reservation-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 12px 0 4px;
+  border: 1px solid var(--pc-line);
+  border-radius: var(--kg-radius-control, 12px);
+}
+.kismet-guest-checkout .gc-reservation-dates > div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+}
+.kismet-guest-checkout .gc-reservation-dates > div + div {
+  border-left: 1px solid var(--pc-line);
+}
+.kismet-guest-checkout .gc-reservation-dates dt {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pc-muted);
+}
+.kismet-guest-checkout .gc-reservation-dates dd {
+  margin: 0;
+  font-weight: 600;
+}
+.kismet-guest-checkout .gc-price-lines {
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--pc-line);
+}
+.kismet-guest-checkout .gc-due-today {
+  margin: 16px 0 0;
+  padding: 16px 18px;
+  border-radius: var(--kg-radius-control, 12px);
+  background: var(--gc-surface);
+  display: grid;
+  gap: 8px;
+}
+.kismet-guest-checkout .gc-due-today > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--pc-muted);
+}
+.kismet-guest-checkout .gc-due-today dd {
+  margin: 0;
+  white-space: nowrap;
+}
+.kismet-guest-checkout .gc-due-today .gc-due-today-now {
+  color: var(--pc-ink);
+  font-weight: 700;
+}
+.kismet-guest-checkout .gc-cancellation,
+.kismet-guest-checkout .gc-reservation-note {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.kismet-guest-checkout .gc-reservation-note {
+  font-weight: 600;
+  color: var(--gc-accent);
+}
+.kismet-guest-checkout .gc-notice {
+  border-radius: var(--gc-card-radius);
+}
+.kismet-guest-checkout .gc-card-frame {
+  min-width: 0;
+}
+.kismet-guest-checkout .gc-pay {
+  display: grid;
+  gap: 10px;
+}
+.kismet-guest-checkout .gc-pay-button {
+  width: 100%;
+  min-height: 60px;
+  border-radius: var(--kg-radius-control, 12px);
+  background: var(--gc-accent);
+  color: var(--gc-accent-ink);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.kismet-guest-checkout .gc-pay-reason:empty {
+  display: none;
+}
+.kismet-guest-checkout .gc-pay-reason,
+.kismet-guest-checkout .gc-pay-terms {
+  text-align: center;
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .kismet-guest-checkout .gc-container {
+    padding: 28px 16px 48px;
+  }
+  .kismet-guest-checkout .gc-heading {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+  .kismet-guest-checkout .gc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .kismet-guest-checkout .gc-reservation {
+    position: static;
+  }
+  .kismet-guest-checkout .gc-card {
+    padding: 20px;
+  }
+  .kismet-guest-checkout .gc-reservation-body {
+    padding: 20px;
+  }
+}
+
+/*
+ * Placement, layout and density (Linear KIS-23602, "Build order" step 2).
+ * These change only spacing and arrangement. Every part and attribute that
+ * guest-checkout@1 names stays in the document, in the same order.
+ */
+.kismet-guest-checkout[data-guest-checkout-layout="stacked"] .gc-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.kismet-guest-checkout[data-guest-checkout-layout="stacked"] .gc-container {
+  max-width: 760px;
+}
+.kismet-guest-checkout[data-guest-checkout-layout="stacked"] .gc-reservation {
+  position: static;
+  box-shadow: none;
+}
+/* The quick view sheet: the sheet owns the scroll and the padding; the pay bar stays in view. */
+.kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-container {
+  max-width: none;
+  padding: 16px 16px 0;
+}
+.kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-heading {
+  font-size: 26px;
+  margin-bottom: 14px;
+}
+.kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-card {
+  padding: 18px;
+}
+/* In the sheet the photo is a short band above the unit, never a tall side strip. */
+.kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-reservation {
+  padding: 0;
+}
+.kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-reservation-image {
+  aspect-ratio: 16 / 7;
+}
+.kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-reservation-body {
+  padding: 16px 18px;
+}
+.kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .pc-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-pay {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: 12px 0 14px;
+  background: var(--gc-surface);
+  border-top: 1px solid var(--pc-line);
+}
+.kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-pay-button {
+  min-height: 52px;
+}
+.kismet-guest-checkout[data-guest-checkout-density="compact"] .gc-column {
+  gap: 10px;
+}
+.kismet-guest-checkout[data-guest-checkout-density="compact"] .gc-card {
+  padding: 18px;
+}
+.kismet-guest-checkout[data-guest-checkout-density="compact"] .gc-reservation-body {
+  padding: 16px 18px 18px;
+}
+.kismet-guest-checkout[data-guest-checkout-density="compact"] .gc-pay-button {
+  min-height: 48px;
+}
+
+/* KIS-23602: the guest's choices (rate plan, promo code, pets, travel insurance, agreement boxes). */
+.kismet-guest-checkout .gc-choice-list { display: grid; gap: 8px; }
+.kismet-guest-checkout .gc-choice {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start;
+  padding: 12px; border: 1px solid var(--pc-line); border-radius: var(--kg-radius-control, 12px); cursor: pointer;
+}
+.kismet-guest-checkout .gc-choice:has(input:checked) { border-color: var(--gc-accent); box-shadow: inset 0 0 0 1px var(--gc-accent); }
+.kismet-guest-checkout .gc-choice input { margin-top: 3px; accent-color: var(--gc-accent); }
+.kismet-guest-checkout .gc-choice-text { display: grid; gap: 2px; }
+.kismet-guest-checkout .gc-choice-title { font-weight: 600; }
+.kismet-guest-checkout .gc-choice-amount { font-weight: 600; white-space: nowrap; }
+.kismet-guest-checkout .gc-choice-badge {
+  margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; display: inline-block;
+  background: var(--gc-accent); color: var(--gc-accent-ink);
+}
+.kismet-guest-checkout .gc-stacked-field { display: grid; gap: 8px; }
+.kismet-guest-checkout .gc-stacked-field label { display: grid; gap: 6px; }
+.kismet-guest-checkout .gc-stacked-field select,
+.kismet-guest-checkout .gc-stacked-field input { min-height: 44px; padding: 0 12px; border: 1px solid var(--pc-line); border-radius: var(--kg-radius-control, 12px); background: transparent; color: inherit; font: inherit; }
+.kismet-guest-checkout .gc-secondary-button { background: transparent; color: inherit; border: 1px solid var(--pc-line); }
+.kismet-guest-checkout .gc-link-button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+.kismet-guest-checkout .gc-promo-applied { display: flex; justify-content: space-between; gap: 12px; margin: 0; }
+.kismet-guest-checkout .gc-consents { display: grid; gap: 8px; }
+.kismet-guest-checkout .gc-consent { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+.kismet-guest-checkout .gc-consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--gc-accent); }
+.kismet-guest-checkout .gc-price-lines[aria-busy="true"] { opacity: 0.55; }
+/* GuestCheckout fields: guest details, phone and the pets stepper (Linear KIS-23602). Shipped inside `guest-checkout.css`. */
+/* KIS-23602: one field = label, input, problem text. The phone is a calling code beside the number. */
+.kismet-guest-checkout .gc-field { display: grid; gap: 8px; font-size: 14px; min-width: 0; }
+.kismet-guest-checkout .gc-field-problem { color: #b3261e; font-size: 13px; }
+.kismet-guest-checkout .gc-field input[aria-invalid="true"] { border-color: #b3261e; }
+/* The phone is ONE bordered field: the calling code on the left, a hairline, then the number. */
+.kismet-guest-checkout .gc-phone {
+  position: relative; display: flex; align-items: stretch; min-height: 48px; border: 1px solid var(--pc-line); border-radius: var(--pc-radius);
+  background: var(--pc-paper);
+}
+.kismet-guest-checkout .gc-phone:focus-within { outline: 2px solid var(--gc-accent); outline-offset: 2px; }
+.kismet-guest-checkout .gc-phone[data-invalid="true"] { border-color: #b3261e; }
+.kismet-guest-checkout .gc-phone-country { display: flex; border-right: 1px solid var(--pc-line); }
+.kismet-guest-checkout .gc-phone-country-trigger {
+  display: flex; align-items: center; gap: 6px; padding: 0 12px 0 14px; border: 0; background: transparent; color: inherit; cursor: pointer;
+  font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; outline: none;
+}
+/* A small chevron drawn in CSS, so there is no icon file. */
+.kismet-guest-checkout .gc-phone-country-trigger::after {
+  content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); opacity: 0.55;
+}
+.kismet-guest-checkout .gc-phone-flag { font-size: 18px; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.kismet-guest-checkout .gc-phone > input:not([type="checkbox"]) {
+  flex: 1; min-width: 0; min-height: 46px; border: 0; border-radius: 0 var(--pc-radius) var(--pc-radius) 0; background: transparent; outline: none;
+}
+/* The list: at most 320px wide and 264px tall, with its own scroll. Rows are 34px. */
+.kismet-guest-checkout .gc-phone-country-popup {
+  position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: min(320px, 100%); padding: 6px;
+  border: 1px solid var(--pc-line); border-radius: 14px; background: var(--pc-paper); box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.3); overflow: hidden;
+}
+.kismet-guest-checkout .gc-phone-country-popup .gc-phone-country-search {
+  width: 100%; min-height: 34px; padding: 6px 10px; margin-bottom: 4px; border: 1px solid var(--pc-line); border-radius: 10px; font-size: 14px;
+  background: var(--pc-paper); outline: none;
+}
+.kismet-guest-checkout .gc-phone-country-list { list-style: none; margin: 0; padding: 0; max-height: 216px; overflow-y: auto; overscroll-behavior: contain; }
+.kismet-guest-checkout .gc-phone-country-list li {
+  display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 8px; border-radius: 8px; font-size: 14px; line-height: 1.2; cursor: pointer;
+}
+.kismet-guest-checkout .gc-phone-country-list li[data-active="true"] { background: var(--vr-surface, #f3f2ee); }
+.kismet-guest-checkout .gc-phone-country-list li[aria-selected="true"] .gc-phone-country-name { font-weight: 600; }
+.kismet-guest-checkout .gc-phone-country-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kismet-guest-checkout .gc-phone-country-code { color: var(--pc-muted); font-variant-numeric: tabular-nums; }
+.kismet-guest-checkout .gc-phone-country-empty { color: var(--pc-muted); cursor: default; }
+.kismet-guest-checkout :is(input, select, button):focus-visible { outline: 2px solid var(--gc-accent); outline-offset: 2px; }
+/* Pets: the question on the left, a stepper on the right. */
+.kismet-guest-checkout .gc-pets { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.kismet-guest-checkout .gc-pets-text { display: grid; gap: 2px; }
+.kismet-guest-checkout .gc-stepper { display: inline-flex; align-items: center; border: 1px solid var(--pc-line); border-radius: 999px; overflow: hidden; }
+.kismet-guest-checkout .gc-stepper button {
+  width: 44px; height: 44px; border: 0; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer;
+}
+.kismet-guest-checkout .gc-stepper button:disabled { opacity: 0.35; cursor: default; }
+.kismet-guest-checkout .gc-stepper input {
+  width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: transparent; text-align: center; font-weight: 600;
+  appearance: textfield; -moz-appearance: textfield;
+}
+.kismet-guest-checkout .gc-stepper input::-webkit-outer-spin-button,
+.kismet-guest-checkout .gc-stepper input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+/* The country list's scroll bar: thin, rounded, no track, and always in view, stronger while the pointer is on the list. */
+.kismet-guest-checkout .gc-phone-country-list { padding-right: 2px; }
+/* Firefox has no pixel width for a scroll bar: its standard width is the larger of its two sizes. */
+@supports not selector(::-webkit-scrollbar) { .kismet-guest-checkout .gc-phone-country-list { scrollbar-width: auto; scrollbar-color: color-mix(in srgb, currentColor 24%, transparent) transparent; } }
+@supports not selector(::-webkit-scrollbar) { .kismet-guest-checkout .gc-phone-country-list:is(:hover, :focus-within) { scrollbar-color: color-mix(in srgb, currentColor 34%, transparent) transparent; } }
+.kismet-guest-checkout .gc-phone-country-list::-webkit-scrollbar { width: 12px; }
+.kismet-guest-checkout .gc-phone-country-list::-webkit-scrollbar-track { background: transparent; }
+.kismet-guest-checkout .gc-phone-country-list::-webkit-scrollbar-thumb { background: color-mix(in srgb, currentColor 24%, transparent); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; min-height: 40px; }
+.kismet-guest-checkout .gc-phone-country-list:is(:hover, :focus-within)::-webkit-scrollbar-thumb { background: color-mix(in srgb, currentColor 42%, transparent); background-clip: content-box; }
+/* The guest checkout inside the real quick view sheet: it fills the sheet and scrolls there; Back stays at the top. */
+.kismet-quick-view-guest-checkout { container-type: inline-size; display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+/* The checkout keeps its full height inside the scrolling stage. A flex column shrinks its children by
+   default; a shrunk checkout stops its background part-way down and the white sheet shows below it. */
+.kismet-quick-view-guest-checkout > .kismet-guest-checkout { flex: 1 0 auto; }
+/* The bar: Back on the left; share, save and close on the right (the sheet's own three, always offered). */
+.kismet-quick-view-guest-checkout-bar {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px;
+  border-bottom: 1px solid var(--kg-line, #e5e7eb); background: var(--kg-surface, #f7f6f2);
+}
+.kismet-quick-view-guest-checkout-back {
+  display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; font-size: 14px; font-weight: 600; text-align: left;
+}
+.kismet-quick-view-guest-checkout:focus { outline: none; }
+/* One line always: a long home name is cut with an ellipsis, so the bar keeps its height and the sticky card below stays clear. */
+.kismet-quick-view-guest-checkout-back-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kismet-quick-view-guest-checkout-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.kismet-quick-view-guest-checkout-action {
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: 999px;
+  background: transparent; color: inherit;
+}
+.kismet-quick-view-guest-checkout-action svg { width: 18px; height: 18px; }
+.kismet-quick-view-guest-checkout-action:hover, .kismet-quick-view-guest-checkout-back:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.kismet-quick-view-guest-checkout-action[aria-pressed="true"] { color: #c0263b; }
+/* The phone sheet is a drawer with a drag handle at its top centre: the bar sits below the handle, never under it. */
+[data-vaul-drawer] .kismet-quick-view-guest-checkout-bar { padding-top: 30px; }
+:is(.kismet-quick-view-guest-checkout-back, .kismet-quick-view-guest-checkout-action):disabled { opacity: 0.35; cursor: not-allowed; background: transparent; }
+:is(.kismet-quick-view-guest-checkout-back, .kismet-quick-view-guest-checkout-action):focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+/* Two columns when the sheet has room (700px, the threshold of today's CheckoutPanel): the stay and price on the left, stay in view; the form on the right.
+   The stage class in front makes these win over the one-column sheet rules by weight, not by file order. */
+@container (min-width: 700px) {
+  .kismet-quick-view-guest-checkout .kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-container { padding: 20px 24px 0; }
+  .kismet-quick-view-guest-checkout .kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; }
+  .kismet-quick-view-guest-checkout .kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-reservation {
+    /* The card stays in view below the bar. On a short screen it is taller than the room it has, so it
+       scrolls inside itself (as each column does in today's CheckoutPanel) and never slides under the bar. */
+    position: sticky; top: 60px; max-height: calc(100dvh - 92px); overflow-y: auto; overscroll-behavior: contain;
+  }
+  /* In the phone drawer the bar is 30px taller (it clears the drag handle), so the card pins 30px lower. */
+  [data-vaul-drawer] .kismet-quick-view-guest-checkout .kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .gc-reservation { top: 96px; max-height: calc(90dvh - 112px); }
+  .kismet-quick-view-guest-checkout .kismet-guest-checkout[data-kismet-guest-checkout="sheet"] .pc-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Every clickable item shows the pointer: buttons, links, choices, tick boxes and their labels. A disabled one does not. */
+.kismet-guest-checkout :is(button, a[href], select, summary, input[type="checkbox"], input[type="radio"], label.gc-choice, label.gc-consent, label:has(> input[type="checkbox"]), label:has(> input[type="radio"])),
+.kismet-quick-view-guest-checkout-back, .kismet-quick-view-guest-checkout-action { cursor: pointer; }
+.kismet-guest-checkout :is(button, select, input):disabled,
+.kismet-guest-checkout fieldset:disabled :is(button, select, input, label) { cursor: not-allowed; }
+/* The stay card takes keyboard focus only while it scrolls inside itself; show where focus is. */
+.kismet-guest-checkout .gc-reservation:focus-visible { outline: 2px solid var(--gc-accent, currentColor); outline-offset: 2px; }

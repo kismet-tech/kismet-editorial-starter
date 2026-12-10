@@ -1,0 +1,409 @@
+/*
+ * BookingConfirmation Fixture styles (Linear KIS-23696). Shipped as
+ * `@kismet-tech/fixtures/booking-confirmation.css`, scoped to `.kismet-booking-confirmation`.
+ * Design: claude.ai/artifact/4piRhCZYtXaZ35w4ad8nuN (approved 2026-11-26): an editorial page,
+ * one left-aligned column, hairline rules, a centered bottom section with a large code.
+ * Sites restyle through the `--kbc-*` tokens (or the shared `--kg-*` / `--vr-*` brand tokens).
+ * One screen, nothing below the fold (Nate 2026-11-26): the page is one viewport tall, less
+ * `--kbc-page-offset` (the host's header height). Wide screens put the photo in a left column;
+ * vertical spacing scales with the screen height (svh) so short laptop screens fit too.
+ * The loading scene lives in booking-confirmation-loading.css (joined into the same dist file).
+ */
+.kismet-booking-confirmation {
+  --kbc-ink: var(--kg-ink, var(--vr-ink, #17312f));
+  --kbc-muted: var(--kg-muted, var(--vr-muted, #5f6d69));
+  --kbc-line: var(--kg-line, var(--vr-border, #e3e6e1));
+  --kbc-accent: var(--kg-accent, var(--vr-accent, #2a7f78));
+  --kbc-surface: var(--kg-bg, var(--vr-bg, #ffffff));
+  --kbc-on-ink: var(--kbc-surface);
+  --kbc-font-display: var(--kg-font-display, Georgia, "Times New Roman", serif);
+  --kbc-font-text: var(--kg-font-text, system-ui, -apple-system, "Segoe UI", sans-serif);
+  --kbc-page-offset: 0px;
+  --kbc-space: clamp(14px, 3svh, 36px);
+  box-sizing: border-box;
+  max-width: 880px;
+  min-height: calc(100svh - var(--kbc-page-offset));
+  margin: 0 auto;
+  padding: clamp(24px, 5svh, 64px) max(5vw, 16px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: var(--kbc-ink);
+  font: 16px/1.6 var(--kbc-font-text);
+}
+.kismet-booking-confirmation *,
+.kismet-booking-confirmation *::before,
+.kismet-booking-confirmation *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.kismet-booking-confirmation .kbc-kicker {
+  color: var(--kbc-accent);
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0 0 clamp(8px, 1.4svh, 14px);
+}
+.kismet-booking-confirmation h1 {
+  font: 500 clamp(36px, min(5.4vw, 7.5svh), 64px) / 1.02 var(--kbc-font-display);
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: inherit;
+}
+.kismet-booking-confirmation .kbc-lede {
+  font-size: clamp(17px, 1.8vw, 19px);
+  color: var(--kbc-muted);
+  margin: clamp(8px, 1.6svh, 16px) 0 0;
+  max-width: 32em;
+}
+.kismet-booking-confirmation .kbc-photo {
+  position: relative;
+  order: -1;
+  height: clamp(110px, 20svh, 220px);
+  margin: 0 0 var(--kbc-space);
+}
+.kismet-booking-confirmation .kbc-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  border-radius: 4px;
+}
+@media (min-width: 960px) {
+  .kismet-booking-confirmation.kbc-has-photo {
+    max-width: 1440px;
+    height: calc(100svh - var(--kbc-page-offset));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: stretch;
+    column-gap: clamp(40px, 5vw, 88px);
+  }
+  .kismet-booking-confirmation.kbc-has-photo .kbc-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .kismet-booking-confirmation.kbc-has-photo .kbc-photo {
+    order: -1;
+    height: auto;
+    margin: 0;
+  }
+}
+.kismet-booking-confirmation .kbc-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--kbc-space) 0 0;
+  border-top: 1px solid var(--kbc-ink);
+}
+.kismet-booking-confirmation .kbc-facts > div {
+  padding: clamp(10px, 1.6svh, 16px) 16px 0 0;
+}
+.kismet-booking-confirmation .kbc-facts > div + div {
+  border-left: 1px solid var(--kbc-line);
+  padding-left: 16px;
+}
+.kismet-booking-confirmation .kbc-facts dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kbc-muted);
+}
+.kismet-booking-confirmation .kbc-facts dd {
+  margin: 4px 0 0;
+  font: 500 clamp(22px, 2.6vw, 28px) / 1.15 var(--kbc-font-display);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.kismet-booking-confirmation .kbc-facts dd small {
+  display: block;
+  font: 400 14px var(--kbc-font-text);
+  color: var(--kbc-muted);
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+.kismet-booking-confirmation .kbc-code {
+  margin-top: var(--kbc-space);
+  padding-top: var(--kbc-space);
+  border-top: 1px solid var(--kbc-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(14px, 2.6svh, 32px);
+}
+.kismet-booking-confirmation .kbc-code span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kbc-muted);
+}
+.kismet-booking-confirmation .kbc-code b {
+  display: block;
+  font-size: clamp(28px, 3.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.kismet-booking-confirmation .kbc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.kismet-booking-confirmation .kbc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 1.5px solid var(--kbc-ink);
+  background: transparent;
+  color: var(--kbc-ink);
+  text-decoration: none;
+  font: 600 15px var(--kbc-font-text);
+  cursor: pointer;
+}
+.kismet-booking-confirmation .kbc-button.is-primary {
+  background: var(--kbc-ink);
+  color: var(--kbc-on-ink);
+}
+.kismet-booking-confirmation .kbc-button:focus-visible,
+.kismet-booking-confirmation .kbc-help a:focus-visible {
+  outline: 3px solid var(--kbc-accent);
+  outline-offset: 2px;
+}
+.kismet-booking-confirmation .kbc-help {
+  margin-top: var(--kbc-space);
+  color: var(--kbc-muted);
+  font-size: 15px;
+  text-align: center;
+}
+.kismet-booking-confirmation .kbc-help p {
+  margin: 0;
+}
+.kismet-booking-confirmation .kbc-help div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 8px;
+}
+.kismet-booking-confirmation .kbc-help a {
+  color: var(--kbc-ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.kismet-booking-confirmation .kbc-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Phone: one screen has no room for the photo, so it is hidden; the four facts stay in one row. */
+@media (max-width: 640px) {
+  .kismet-booking-confirmation {
+    --kbc-space: clamp(10px, 2svh, 20px);
+    padding-block: clamp(16px, 3svh, 32px);
+    justify-content: flex-start;
+  }
+  .kismet-booking-confirmation .kbc-photo {
+    display: none;
+  }
+  .kismet-booking-confirmation .kbc-lede {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .kismet-booking-confirmation .kbc-facts > div {
+    padding-right: 8px;
+  }
+  .kismet-booking-confirmation .kbc-facts > div + div {
+    padding-left: 8px;
+  }
+  .kismet-booking-confirmation .kbc-facts dt {
+    font-size: 12px;
+  }
+  .kismet-booking-confirmation .kbc-facts dd {
+    font-size: 19px;
+  }
+  .kismet-booking-confirmation .kbc-facts dd small {
+    font-size: 12px;
+  }
+  .kismet-booking-confirmation .kbc-code b {
+    font-size: clamp(22px, 7vw, 28px);
+  }
+  .kismet-booking-confirmation .kbc-actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .kismet-booking-confirmation .kbc-button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  .kismet-booking-confirmation .kbc-actions .kbc-button.is-primary {
+    flex-basis: 100%;
+  }
+}
+/*
+ * BookingConfirmation default loading skeleton (Linear KIS-23696), joined into
+ * dist/booking-confirmation.css. Neutral greys only (Nate 2026-11-26: no brand colors), so it
+ * sits on any site. The photo slot draws a dotted route to a pin (3 s loop); the bars shimmer.
+ * Sites that want their own loading screen pass `loadingView` to BookingConfirmation instead.
+ */
+.kismet-booking-confirmation {
+  --kbc-skeleton-base: #ececec;
+  --kbc-skeleton-highlight: #f7f7f7;
+  --kbc-skeleton-mark: #cfcfcf;
+  --kbc-skeleton-loop: 3s;
+}
+.kismet-booking-confirmation .kbc-skeleton {
+  border-radius: 6px;
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      var(--kbc-skeleton-highlight) 50%,
+      transparent 70%
+    )
+    var(--kbc-skeleton-base);
+  background-size: 250% 100%;
+  animation: kbc-skeleton-shimmer 1.6s ease-in-out infinite;
+}
+.kismet-booking-confirmation .kbc-skeleton-kicker {
+  height: 14px;
+  width: 140px;
+  margin-bottom: clamp(12px, 2svh, 20px);
+}
+.kismet-booking-confirmation .kbc-skeleton-headline {
+  height: clamp(32px, min(4.6vw, 6.4svh), 54px);
+  width: 88%;
+}
+.kismet-booking-confirmation .kbc-skeleton-headline.is-short {
+  width: 52%;
+  margin-top: 10px;
+}
+.kismet-booking-confirmation .kbc-skeleton-lede {
+  height: 16px;
+  width: 64%;
+  margin-top: clamp(14px, 2.2svh, 22px);
+}
+.kismet-booking-confirmation .kbc-skeleton-facts {
+  border-top-color: var(--kbc-skeleton-base);
+}
+.kismet-booking-confirmation .kbc-skeleton-facts > div + div {
+  border-left-color: var(--kbc-skeleton-base);
+}
+.kismet-booking-confirmation .kbc-skeleton-fact-label {
+  height: 11px;
+  width: 50%;
+}
+.kismet-booking-confirmation .kbc-skeleton-fact-value {
+  height: 24px;
+  width: 76%;
+  margin-top: 10px;
+}
+.kismet-booking-confirmation .kbc-skeleton-code-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.kismet-booking-confirmation .kbc-skeleton-code-label {
+  height: 11px;
+  width: 110px;
+}
+.kismet-booking-confirmation .kbc-skeleton-code {
+  height: clamp(26px, 3.2vw, 34px);
+  width: min(360px, 78vw);
+}
+.kismet-booking-confirmation .kbc-skeleton-button {
+  height: 46px;
+  width: 136px;
+  border-radius: 99px;
+}
+
+/* The photo slot: a grey route drawing itself to a pin that drops in. */
+.kismet-booking-confirmation .kbc-skeleton-photo {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--kbc-skeleton-base);
+}
+.kismet-booking-confirmation .kbc-skeleton-route {
+  width: min(72%, 420px);
+  height: auto;
+  overflow: visible;
+}
+.kismet-booking-confirmation .kbc-skeleton-route-start,
+.kismet-booking-confirmation .kbc-skeleton-route-pin {
+  fill: var(--kbc-skeleton-mark);
+}
+.kismet-booking-confirmation .kbc-skeleton-route-pin-hole {
+  fill: var(--kbc-skeleton-base);
+}
+.kismet-booking-confirmation .kbc-skeleton-route-line {
+  fill: none;
+  stroke: var(--kbc-skeleton-mark);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.001 0.04;
+}
+/* A solid white stroke in the mask grows along the path and uncovers the dots. */
+.kismet-booking-confirmation .kbc-skeleton-route-reveal {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: kbc-skeleton-route var(--kbc-skeleton-loop) ease-in-out infinite;
+}
+.kismet-booking-confirmation .kbc-skeleton-route-pin {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: kbc-skeleton-pin var(--kbc-skeleton-loop) ease-out infinite;
+}
+@keyframes kbc-skeleton-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+@keyframes kbc-skeleton-route {
+  0% { stroke-dashoffset: 1; }
+  55%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes kbc-skeleton-pin {
+  0%, 50% { opacity: 0; transform: translateY(-24px) scale(0.9); }
+  62% { opacity: 1; transform: translateY(0) scale(1.06, 0.92); }
+  70%, 90% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+@media (max-width: 640px) {
+  .kismet-booking-confirmation .kbc-skeleton-photo {
+    display: grid;
+    height: clamp(120px, 22svh, 200px);
+  }
+  .kismet-booking-confirmation .kbc-skeleton-button {
+    flex: 1 1 40%;
+    height: 44px;
+  }
+  .kismet-booking-confirmation .kbc-actions .kbc-skeleton-button:first-child {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kismet-booking-confirmation .kbc-skeleton,
+  .kismet-booking-confirmation .kbc-skeleton-route-reveal,
+  .kismet-booking-confirmation .kbc-skeleton-route-pin {
+    animation: none;
+  }
+  .kismet-booking-confirmation .kbc-skeleton-route-reveal {
+    stroke-dashoffset: 0;
+  }
+}
