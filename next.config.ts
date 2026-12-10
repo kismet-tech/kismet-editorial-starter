@@ -10,6 +10,10 @@ import { KISMET_STOREFRONT_ORIGIN } from './src/lib/kismet/checkout-drawer';
 // only those, as fallback rewrites: they apply after every route of this site, so
 // a path the site serves itself (e.g. /api/collection/[collection]/groups) is
 // never shadowed. Same list as home-team-site and humming-host-site.
+process.env.KISMET_DATA_MODE ??= 'test';
+const deploymentHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+process.env.NEXT_PUBLIC_SITE_URL ??= deploymentHost ? 'https://' + deploymentHost : 'http://localhost:3000';
+
 const kismetCheckoutDrawerProxiedPaths = [
     '/api/vr-reservations/:path*',
     '/api/booking-attempts/identify',
@@ -35,6 +39,10 @@ const fixturesManifest = packageRequire(
     resolve(dirname(packageRequire.resolve('@kismet-tech/fixtures')), '../package.json')
 );
 const nextConfig: NextConfig = {
+    env: {
+        KISMET_DATA_MODE: process.env.KISMET_DATA_MODE,
+        NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    },
     compiler: {
         define: {
             KISMET_FIXTURE_WINDOW_SUPPORT:

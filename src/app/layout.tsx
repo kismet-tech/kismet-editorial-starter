@@ -1,7 +1,7 @@
 import { GuestReturnBoundary } from '@/components/guest-return-boundary';
 // Reference: Kismet-SDK/docs/evaluation/decisions.md (D27).
 import Script from 'next/script';
-import { AgentEntryRow } from '@kismet-tech/sdk/react';
+import { AgentEntryRow } from '@/agent-components';
 import { agentEntry } from '@/lib/agent-site';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';
 import { starterTheme } from '@/themes/active';

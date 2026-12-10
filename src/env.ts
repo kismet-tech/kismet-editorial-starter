@@ -31,8 +31,6 @@ export interface KismetSiteEnv {
 }
 
 // The SDK's shape is a generic zod record, so the named view above keeps typos out of site code.
-process.env.KISMET_DATA_MODE ??= 'test';
-process.env.NEXT_PUBLIC_SITE_URL ??= process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000';
 export const env = createEnv(
     kismetCreateEnvOptions({ settings: siteEnvSettings })
 ) as KismetSiteEnv;

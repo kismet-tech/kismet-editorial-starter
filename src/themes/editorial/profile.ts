@@ -10,7 +10,7 @@ type BrandProfile = {
     readonly destinations?: readonly ThemeDestination[];
 };
 
-export const brand: BrandProfile = {};
+export const brand: BrandProfile = { name: process.env.NEXT_PUBLIC_SITE_NAME };
 
 export const copy = {
     siteName: 'Stay Collection',
