@@ -752,8 +752,18 @@
     color: var(--editorial-muted);
 }
 
-.resultsPage :global([data-kismet-sr='saved-counter']) {
-    display: none;
+@media (min-width: 421px) {
+    .resultsPage :global([data-kismet-sr='saved-counter']) {
+        display: none;
+    }
+}
+@media (max-width: 420px) {
+    .resultsPage :global([data-kismet-sr='saved-counter']) {
+        min-height: 44px;
+        border: 0;
+        background: transparent;
+        color: var(--editorial-ink);
+    }
 }
 
 .resultsPage :global([data-kismet-sr='toolbar'] [role='listbox']) {
@@ -803,4 +813,20 @@
 .theme :global([data-kismet-sr='filter-show-homes']) {
     min-height: 44px;
     border-radius: var(--editorial-radius);
+}
+
+/* Editorial keeps its List / Map control and trip fields above an inline map. */
+.listings :global([data-kismet-fixture='stay-map-canvas']) {
+    isolation: isolate;
+}
+@media (max-width: 1023.98px) {
+    .listings :global(.kismet-stay-map-split > [data-kismet-fixture='stay-map-canvas']) {
+        position: relative;
+        inset: auto;
+        z-index: 0;
+        height: clamp(19rem, 64svh, 38rem);
+        border: 1px solid var(--editorial-border);
+        border-radius: var(--editorial-radius);
+        --kismet-island-clearance: 0rem;
+    }
 }
