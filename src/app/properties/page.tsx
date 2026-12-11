@@ -148,6 +148,9 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
         <RecipeExample recipeId="catalog-list" subject={manager} subjects={visibleRentals}>
             <ProvenancePropertyResults
                 products={visibleRentals}
+                collectionSlug={manager.slug}
+                filterToolbar={Boolean(starterTheme)}
+                serverDriven={starterTheme ? false : undefined}
                 mapComponent={starterTheme?.ResultsMap}
                 stayUrlSearchParams={requestedSearchParameters}
                 className="kismet-property-results"
@@ -165,7 +168,7 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
             <Kismet.Page {...pageProps}>
                 <starterTheme.Results
                     count={visibleRentals.length}
-                    search={<starterTheme.Search groups={bookableProductGroups.filter(isDestination)} />}
+                    search={<starterTheme.Search groups={bookableProductGroups.filter((group) => isDestination(group) || group.slug === stayQuery.group)} />}
                     detail={summary}
                 >
                     {results}

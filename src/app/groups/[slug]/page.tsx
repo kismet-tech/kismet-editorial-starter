@@ -14,6 +14,7 @@ import { definePage, KismetPageType } from '@kismet-tech/sdk';
 import { toNextMetadata } from '@kismet-tech/sdk/next';
 import { Kismet, type KismetPagePropsFor } from '@kismet-tech/sdk/react';
 import { GraphLinks } from '@kismet-tech/sdk/schema';
+import { isDestination } from '@/lib/kismet/catalog-line';
 import { starterTheme } from '@/themes/active';
 import { ProvenanceGroupDetail } from '@/components/fixtures/provenance-elements';
 import { RecipeExample } from '@/components/recipes/recipe-example';
@@ -83,9 +84,14 @@ export default async function GroupDetailPage({ params, searchParams }: GroupPag
         page: stayOrderedGroupDefinition,
     } as KismetPagePropsFor<KismetPageType.PROPERTY_GROUP>;
 
+    const searchGroups = allGroups.filter((candidate) => isDestination(candidate) && candidate.id !== group.id);
     return (
         <Kismet.Page {...pageProps}>
-            <main id="main-content" className="section shell">
+            <starterTheme.Results
+                title={group.name}
+                count={products.length}
+                search={<starterTheme.Search key={group.id} groups={[group, ...searchGroups]} initialGroup={group.slug} />}
+            >
                 <div className="machine-links">
                     <GraphLinks entity={group} label="Collection resources" />
                 </div>
@@ -93,7 +99,12 @@ export default async function GroupDetailPage({ params, searchParams }: GroupPag
                     <RecipeExample recipeId="property-results" subjects={products}>
                         <ProvenanceGroupDetail
                             stayUrlSearchParams={requestedSearchParameters}
-                            resultsProps={{ mapComponent: starterTheme?.ResultsMap }}
+                            resultsProps={{
+                                mapComponent: starterTheme?.ResultsMap,
+                                showActionBar: false,
+                                serverDriven: false,
+                                imageAspectRatio: '4 / 3',
+                            }}
                             group={group}
                             products={products}
                             siblingGroups={allGroups.filter(({ id }) => id !== group.id)}
@@ -102,7 +113,7 @@ export default async function GroupDetailPage({ params, searchParams }: GroupPag
                         />
                     </RecipeExample>
                 </RecipeExample>
-            </main>
+            </starterTheme.Results>
         </Kismet.Page>
     );
 }

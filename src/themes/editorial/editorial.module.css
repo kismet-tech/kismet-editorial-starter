@@ -693,3 +693,114 @@
         display: none;
     }
 }
+
+/* The fixture owns filtering and sort state; Editorial owns their presentation. */
+.resultsPage .listings {
+    margin-top: 0;
+}
+
+.resultsPage :global([data-kismet-fixture='stay-filter-toolbar']) {
+    --vr-bg: var(--editorial-canvas);
+    --vr-surface: var(--editorial-wash);
+    --vr-surface-hover: var(--editorial-wash);
+    --vr-border: var(--editorial-border);
+    --vr-primary: var(--editorial-accent);
+    --vr-text-primary: var(--editorial-ink);
+    --vr-text-secondary: var(--editorial-muted);
+    --kismet-sticky-top: 0px;
+    position: relative !important;
+    z-index: 1 !important;
+    margin-block: 1rem .75rem;
+    border-bottom: 1px solid var(--editorial-border);
+}
+
+.resultsPage :global([data-kismet-sr='toolbar']) {
+    padding-block: .35rem;
+    color: var(--editorial-ink);
+    background: transparent;
+    font-family: var(--editorial-body);
+}
+
+.resultsPage :global([data-kismet-sr='filter-toggle']),
+.resultsPage :global([data-kismet-sr='toolbar'] [role='combobox']) {
+    min-height: 44px;
+    border: 0;
+    border-radius: var(--editorial-radius);
+    background: transparent;
+    padding-inline: .65rem;
+    color: var(--editorial-ink);
+    font-weight: 600;
+}
+
+.resultsPage :global([data-kismet-sr='filter-toggle']:is(:hover,[aria-expanded='true'])),
+.resultsPage :global([data-kismet-sr='toolbar'] [role='combobox']:is(:hover,[aria-expanded='true'])) {
+    background: var(--editorial-wash);
+}
+
+.resultsPage :global([data-kismet-sr='filter-toggle'] > span:first-of-type) {
+    display: inline;
+}
+
+.resultsPage :global([data-kismet-sr='count']) {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip: auto;
+    overflow: visible;
+    font-size: .82rem;
+    color: var(--editorial-muted);
+}
+
+.resultsPage :global([data-kismet-sr='saved-counter']) {
+    display: none;
+}
+
+.resultsPage :global([data-kismet-sr='toolbar'] [role='listbox']) {
+    border-color: var(--editorial-border);
+    border-radius: var(--editorial-radius);
+    background: var(--editorial-surface);
+}
+
+@media (max-width: 700px) {
+    .resultsPage .sectionHeading {
+        align-items: start;
+    }
+    .resultsPage .sectionHeading h1 {
+        flex: 1 1 12rem;
+        font-size: clamp(1.85rem, 7vw, 2.65rem);
+    }
+    .resultsPage .resultsView button {
+        min-width: 3rem;
+        min-height: 44px;
+    }
+    .resultsPage :global([data-kismet-sr='toolbar'] > div) {
+        gap: .25rem;
+    }
+}
+
+.theme :global([data-kismet-sr='filter-drawer']),
+.theme :global([role='dialog']:has([data-kismet-drawer-section='filters'])) {
+    --vr-bg: var(--editorial-surface);
+    --vr-primary: var(--editorial-accent);
+    --vr-primary-contrast: var(--editorial-on-accent);
+    --vr-border: var(--editorial-border);
+    --vr-text: var(--editorial-ink);
+    --vr-text-muted: var(--editorial-muted);
+    color: var(--editorial-ink);
+    background: var(--editorial-surface);
+}
+
+.theme :global([data-kismet-sr='filter-drawer']) {
+    border-radius: var(--editorial-radius) !important;
+}
+
+.theme :global([data-kismet-sr='filter-drawer'] strong:first-child),
+.theme :global([data-kismet-drawer-section='filters'] > div:first-child strong) {
+    font: 400 1.5rem / 1.2 var(--editorial-display);
+}
+
+.theme :global([data-kismet-sr='filter-show-homes']) {
+    min-height: 44px;
+    border-radius: var(--editorial-radius);
+}

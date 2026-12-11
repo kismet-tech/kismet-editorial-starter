@@ -208,7 +208,7 @@ export function ProvenanceGroupDetail({
                 resultsProps={{
                     ...resultsProps,
                     mapComponent: resultsProps?.mapComponent ?? DefaultResultsMap,
-                    serverDriven: true,
+                    serverDriven: resultsProps?.serverDriven ?? true,
                     onResultsQueryChange: refreshResults,
                     loadSheetData: loadResultsSheetData,
                     onReserve,

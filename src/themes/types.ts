@@ -9,6 +9,7 @@ export type ThemeDestination = {
 };
 
 export type ThemeSearchProps = {
+    readonly initialGroup?: string;
     readonly groups: readonly {
         readonly id: string;
         readonly name: string;

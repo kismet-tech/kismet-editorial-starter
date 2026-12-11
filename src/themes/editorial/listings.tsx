@@ -10,11 +10,15 @@ export function Listings({
     count,
     children,
     home = false,
+    search,
+    detail,
 }: {
     readonly title?: string;
     readonly count: number;
     readonly children: ReactNode;
     readonly home?: boolean;
+    readonly search?: ReactNode;
+    readonly detail?: ReactNode;
 }) {
     const { layout } = useStayUrlState();
     const map = layout === 'map';
@@ -45,9 +49,13 @@ export function Listings({
                     </button>
                 </div>
             </div>
-            <p className={styles.resultCount}>
-                {count} {count === 1 ? copy.results.home : copy.results.homes}
-            </p>
+            {search}
+            {detail}
+            {home && (
+                <p className={styles.resultCount}>
+                    {count} {count === 1 ? copy.results.home : copy.results.homes}
+                </p>
+            )}
             {children}
         </section>
     );

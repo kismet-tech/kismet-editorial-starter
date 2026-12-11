@@ -8,6 +8,7 @@ import { siteDefinition } from '@/lib/kismet/routes';
 import { loadDiscoveryPageDefinition } from '@/lib/kismet/page-definitions';
 import {
     dataMode,
+    getManager,
     listBookableProductGroups,
     listVacationRentals,
     searchBookableProducts,
@@ -28,7 +29,7 @@ export default async function DiscoveryPage({ searchParams }: DiscoveryProps) {
     const discoveryQuery =
         (typeof q === 'string' ? q.trim().slice(0, 200) : '') ||
         'quiet waterfront stay with room for four';
-    const [searchResults, vacationRentals, groups] = await Promise.all([
+    const [searchResults, vacationRentals, groups, manager] = await Promise.all([
         searchBookableProducts(discoveryQuery, {
             group: stay.group,
             checkIn: stay.checkIn,
@@ -39,6 +40,7 @@ export default async function DiscoveryPage({ searchParams }: DiscoveryProps) {
         }),
         listVacationRentals(),
         starterTheme ? listBookableProductGroups() : [],
+        getManager(),
     ]);
     const rankedVacationRentals = searchResults.ranked.flatMap((searchResult) => {
         const matchingVacationRental = vacationRentals.find(
@@ -69,6 +71,8 @@ export default async function DiscoveryPage({ searchParams }: DiscoveryProps) {
             <ProvenancePropertyResults
                 stayUrlSearchParams={requestedSearch}
                 products={rankedVacationRentals}
+                collectionSlug={manager.slug}
+                filterToolbar={Boolean(starterTheme)}
                 mapComponent={starterTheme?.ResultsMap}
                 showActionBar={starterTheme ? false : undefined}
                 showSavedStays={starterTheme ? false : undefined}
