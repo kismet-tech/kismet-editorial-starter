@@ -1,15 +1,16 @@
 /** Phase 3B agent surface: Kismet-SDK/docs/evaluation/kismet-page-complete-fixtures-plan.md. */
 import { Kismet } from '@kismet-tech/sdk/react';
-import { getManager, listArticles, listVacationRentals } from '@/lib/kismet/data';
+import { getManager, listArticles, listBookableProductGroups, listVacationRentals } from '@/lib/kismet/data';
 import { agentEntry } from '@/lib/agent-site';
 import { canonicalSiteOrigin } from '@/lib/kismet/site-origin';
 
 export async function GET() {
     const siteOrigin = canonicalSiteOrigin();
-    const [manager, vacationRentals, articles] = await Promise.all([
+    const [manager, vacationRentals, articles, groups] = await Promise.all([
         getManager(),
         listVacationRentals(),
         listArticles(),
+        listBookableProductGroups(),
     ]);
     // Page links are site-relative: they resolve against whichever origin serves
     // the file (canonical host in production, the serving loop in development),
@@ -24,6 +25,7 @@ export async function GET() {
         '/about',
         '/contact',
         '/faq',
+        ...groups.map(group => `/groups/${encodeURIComponent(group.slug)}`),
         ...vacationRentals.map((rental) => `/properties/${rental.slug}`),
         ...articles.map((article) => `/blog/${article.slug}`),
     ];
@@ -45,6 +47,7 @@ export async function GET() {
                 title: 'Collections and articles',
                 entries: [
                     { name: 'Vacation rental groups', url: '/groups' },
+                    ...groups.map(group => ({name: group.name, url: `/groups/${encodeURIComponent(group.slug)}`})),
                     { name: 'Published articles', url: '/blog' },
                     ...articles.map((article) => ({
                         name: article.title,
