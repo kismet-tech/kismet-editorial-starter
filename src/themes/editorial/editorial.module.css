@@ -830,3 +830,67 @@
         --kismet-island-clearance: 0rem;
     }
 }
+
+/* The SDK portals the mobile actions beside the sheet. Give both the page palette. */
+.theme :global([data-kismet-property-drawer]),
+.theme :global([data-kismet-property-drawer] > .kismet-scope),
+.theme :global([data-kismet-sheet-controls]) {
+    --vr-bg: var(--editorial-surface);
+    --vr-text: var(--editorial-ink);
+    --vr-text-muted: var(--editorial-muted);
+    --vr-border: var(--editorial-border);
+    --vr-primary: var(--editorial-accent);
+    --vr-accent: var(--editorial-accent);
+    --vr-font-heading: var(--editorial-display);
+    color: var(--editorial-ink);
+    font-family: var(--editorial-body);
+}
+
+.theme :global([data-kismet-property-drawer] > .kismet-scope) {
+    background: var(--editorial-surface);
+    overflow-x: clip;
+}
+
+.theme :global([data-kismet-property-drawer] [data-kismet-space-image-count]) {
+    padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.theme :global([data-kismet-property-drawer] #property-sheet-title) {
+    margin: 0;
+    color: var(--editorial-ink) !important;
+    font: 400 clamp(1.9rem, 4vw, 2.65rem) / 1.08 var(--editorial-display) !important;
+    letter-spacing: -.035em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.theme :global([data-kismet-property-drawer] [data-kismet-space-image-count] > .border-t) {
+    border-color: var(--editorial-border) !important;
+}
+
+.theme :global([data-kismet-property-drawer] [data-kismet-space-image-count] > div > p.uppercase) {
+    color: var(--editorial-ink) !important;
+    font: 400 1.45rem / 1.2 var(--editorial-display);
+    letter-spacing: -.02em;
+    text-transform: none;
+}
+
+.theme :global([data-kismet-property-drawer] .sticky.bottom-0),
+.theme :global([data-kismet-sheet-controls] > .kismet-glass-bar) {
+    background: var(--editorial-canvas) !important;
+    border: 1px solid var(--editorial-border);
+}
+
+.theme :global([data-kismet-sheet-controls] > .kismet-glass-bar) {
+    border-radius: var(--editorial-radius) !important;
+}
+
+.theme :global([data-kismet-property-drawer] button[data-kismet-action-id='check-availability']),
+.theme :global([data-kismet-property-drawer] button[data-kismet-action-id='book-now']),
+.theme :global([data-kismet-sheet-controls] button[data-kismet-action-id]) {
+    background: var(--editorial-accent) !important;
+    color: var(--editorial-on-accent) !important;
+    border-radius: var(--editorial-radius);
+    min-height: 44px;
+}
