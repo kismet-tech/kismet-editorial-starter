@@ -1,3 +1,4 @@
+import { isDestination } from '@/lib/kismet/catalog-line';
 /** Phase 3B route fixture: Kismet-SDK/docs/evaluation/kismet-page-complete-fixtures-plan.md.
  *
  * Canonical stay URL adoption (Linear KIS-17819; contract: KIS-17817
@@ -164,7 +165,7 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
             <Kismet.Page {...pageProps}>
                 <starterTheme.Results
                     count={visibleRentals.length}
-                    search={<starterTheme.Search groups={bookableProductGroups} />}
+                    search={<starterTheme.Search groups={bookableProductGroups.filter(isDestination)} />}
                     detail={summary}
                 >
                     {results}
@@ -185,7 +186,7 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
                     </p>
                 </header>
                 {/* SearchPanel carries its own stay-search-form recipe boundary. */}
-                <SearchPanel groups={bookableProductGroups} />
+                <SearchPanel groups={bookableProductGroups.filter(isDestination)} />
                 {/* The results page owns the dated-availability read: the recipe
             boundary is declared on every render, the readout follows the
             canonical stay query's dates. */}

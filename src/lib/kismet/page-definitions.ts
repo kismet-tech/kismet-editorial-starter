@@ -51,7 +51,7 @@ export async function loadGroupIndexPageDefinition(): Promise<KismetPageDefiniti
     return definePage({
         type: KismetPageType.GROUP_INDEX,
         canonicalUrl: canonicalRouteUrl('/groups'),
-        title: 'Coastal collections',
+        title: 'Destinations and collections',
         description: `Published property collections from ${manager.name}.`,
         data: { groups: bookableProductGroups },
     });
