@@ -306,8 +306,8 @@
     border-radius: var(--editorial-radius);
 }
 
-.listings :global([data-kismet-contract='property-card'] a > div:has(h3)) {
-    padding-inline: 0;
+.theme :global([data-kismet-contract='property-card'] a > div:has(> h3)) {
+    padding-inline: clamp(1rem, 1.5vw, 1.25rem);
 }
 
 .property {
