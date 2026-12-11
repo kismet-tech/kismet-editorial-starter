@@ -56,7 +56,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                     </InlineCheckoutProvider>
                 </SiteLinkResolver>
                 <SiteFooter />
-                <AgentFooter />
+                {!starterTheme && <AgentFooter />}
                 <GuestReturnBoundary>
                 {/* KIS-20211: a signed-in Fixtures heart is a guest save (one store, window.KismetGuestAccount). */}
                 {kismetTrackerCollection && isKismetGuestAuthConfigured() ? (

@@ -368,42 +368,6 @@
     padding-block: 1rem 2.25rem;
 }
 
-.footer {
-    padding-top: clamp(2.5rem, 6vw, 4.8rem);
-    background: var(--editorial-accent);
-    color: var(--editorial-on-accent);
-}
-
-.footerLinks {
-    display: grid;
-    grid-template-columns: minmax(10rem, 1.6fr) repeat(2, minmax(8rem, 1fr));
-    gap: 2rem;
-    padding-bottom: var(--editorial-section-gap);
-}
-
-.footerLinks nav {
-    display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: 0.55rem;
-    font-size: 0.9rem;
-}
-
-.footerLinks nav h2 {
-    margin: 0 0 0.25rem;
-    font: 650 0.73rem / 1.25 var(--editorial-body);
-    letter-spacing: 0.105em;
-    text-transform: uppercase;
-}
-
-.footerLinks nav a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-}
-
-.footer :focus-visible {
-    outline-color: var(--editorial-on-accent);
-}
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .destinationCard:hover img {
@@ -454,13 +418,7 @@
         padding: 0.38rem 0.55rem;
     }
 
-    .footerLinks {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 
-    .footerLinks > .wordmark {
-        grid-column: 1 / -1;
-    }
 }
 
 .property :global([data-kismet-fixture='bookable-product-detail']) {
@@ -645,9 +603,6 @@
     background: var(--editorial-wash);
 }
 
-.footerLinks .wordmark {
-    font-size: clamp(2.6rem, 5vw, 4.6rem);
-}
 
 .savedTrigger :global([data-kismet-stay-account-trigger]) {
     display: inline-flex;
