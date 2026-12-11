@@ -16,7 +16,7 @@ import { Kismet, type KismetPagePropsFor } from '@kismet-tech/sdk/react';
 import { GraphLinks } from '@kismet-tech/sdk/schema';
 import { isDestination } from '@/lib/kismet/catalog-line';
 import { starterTheme } from '@/themes/active';
-import { ProvenanceGroupDetail } from '@/components/fixtures/provenance-elements';
+import { ProvenancePropertyResults } from '@/components/fixtures/provenance-elements';
 import { RecipeExample } from '@/components/recipes/recipe-example';
 import { siteDefinition } from '@/lib/kismet/routes';
 import { canonicalSiteOrigin } from '@/lib/kismet/site-origin';
@@ -68,10 +68,13 @@ export default async function GroupDetailPage({ params, searchParams }: GroupPag
     // The list call carries the requested SortKey (KIS-17774): the data
     // client orders the route's full group server-side; the route slug stays
     // authoritative over any group value in the stay query.
-    const products = await listGroupMembers({
+    const members = await listGroupMembers({
         ...vacationRentalListOptionsFromStayQuery(stayQuery),
         group: group.slug,
     });
+    const pinnedIds = group.landingPage?.offer?.scope;
+    const eligible = pinnedIds?.lineId === group.id ? new Set(pinnedIds.productIds) : null;
+    const products = eligible ? members.filter(member => eligible.has(member.id)) : members;
     const groupPageDefinition = await loadGroupPageDefinition(group);
     // The served definition carries the stay-ordered rentals (the metadata
     // path carries the group itself; per-query ordering is presentation).
@@ -83,37 +86,32 @@ export default async function GroupDetailPage({ params, searchParams }: GroupPag
         site: siteDefinition,
         page: stayOrderedGroupDefinition,
     } as KismetPagePropsFor<KismetPageType.PROPERTY_GROUP>;
-
-    const searchGroups = allGroups.filter((candidate) => isDestination(candidate) && candidate.id !== group.id);
+    const siblings = allGroups.filter(candidate => candidate.id !== group.id);
     return (
         <Kismet.Page {...pageProps}>
-            <starterTheme.Results
-                title={group.name}
-                count={products.length}
-                search={<starterTheme.Search key={group.id} groups={[group, ...searchGroups]} initialGroup={group.slug} />}
-            >
-                <div className="machine-links">
-                    <GraphLinks entity={group} label="Collection resources" />
-                </div>
-                <RecipeExample recipeId="group-detail" subject={group} subjects={products}>
-                    <RecipeExample recipeId="property-results" subjects={products}>
-                        <ProvenanceGroupDetail
-                            stayUrlSearchParams={requestedSearchParameters}
-                            resultsProps={{
-                                mapComponent: starterTheme?.ResultsMap,
-                                showActionBar: false,
-                                serverDriven: false,
-                                imageAspectRatio: '4 / 3',
-                            }}
-                            group={group}
-                            products={products}
-                            siblingGroups={allGroups.filter(({ id }) => id !== group.id)}
-                            collectionSlug={group.collection.slug}
-                            className="kismet-group-page"
-                        />
-                    </RecipeExample>
-                </RecipeExample>
-            </starterTheme.Results>
+            <div className="machine-links"><GraphLinks entity={group} label="Collection resources" /></div>
+            <RecipeExample recipeId="group-detail" subject={group} subjects={products} showLabel={false}>
+                <starterTheme.Group
+                    group={group}
+                    related={siblings}
+                    count={products.length}
+                    search={<starterTheme.Search groups={[group, ...siblings.filter(isDestination)]} initialGroup={group.slug} />}
+                    results={
+                        <RecipeExample recipeId="property-results" subjects={products} showLabel={false}>
+                            <ProvenancePropertyResults
+                                products={products}
+                                collectionSlug={group.collection.slug}
+                                stayUrlSearchParams={requestedSearchParameters}
+                                mapComponent={starterTheme.ResultsMap}
+                                serverDriven={false}
+                                filterToolbar
+                                showActionBar={false}
+                                imageAspectRatio="4 / 3"
+                            />
+                        </RecipeExample>
+                    }
+                />
+            </RecipeExample>
         </Kismet.Page>
     );
 }

@@ -36,6 +36,8 @@ export type KismetArticleDetail = Article & {
     readonly featuredVacationRentalIds?: readonly string[];
 };
 export type KismetGroupDetail = BookableProductGroup & {
+    readonly line?: { readonly id: string; readonly type: string };
+    readonly landingPage?: import('./line-landing-preview').LineLandingPreview;
     readonly content?: {
         readonly bodyHtml?: string;
         readonly faqs: readonly { readonly question: string; readonly answerHtml: string }[];

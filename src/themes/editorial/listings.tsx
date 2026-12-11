@@ -10,6 +10,7 @@ export function Listings({
     count,
     children,
     home = false,
+    headingLevel,
     search,
     detail,
 }: {
@@ -17,12 +18,13 @@ export function Listings({
     readonly count: number;
     readonly children: ReactNode;
     readonly home?: boolean;
+    readonly headingLevel?: 'h1' | 'h2';
     readonly search?: ReactNode;
     readonly detail?: ReactNode;
 }) {
     const { layout } = useStayUrlState();
     const map = layout === 'map';
-    const Heading = home ? 'h2' : 'h1';
+    const Heading = headingLevel ?? (home ? 'h2' : 'h1');
 
     return (
         <section className={styles.listings} aria-labelledby="editorial-listings">

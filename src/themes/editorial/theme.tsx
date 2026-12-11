@@ -1,3 +1,4 @@
+import { EditorialGroup } from './group';
 import type { StarterTheme } from '@/themes/types';
 import { brandName } from './wordmark';
 import { EditorialHeader } from './header';
@@ -15,6 +16,7 @@ export const editorialTheme: StarterTheme = {
     Header: EditorialHeader,
     Search: EditorialSearch,
     Home: EditorialHome,
+    Group: EditorialGroup,
     ResultsMap: EditorialResultsMap,
     Results: EditorialResults,
     Property: EditorialProperty,

@@ -1,0 +1,207 @@
+.page {
+    color: var(--editorial-ink);
+    background: var(--editorial-canvas);
+    padding-bottom: var(--editorial-section-gap);
+}
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    color: var(--editorial-on-accent);
+    background: var(--editorial-accent);
+}
+.hero[data-image='false'] {
+    grid-template-columns: minmax(0, 1fr);
+}
+.intro {
+    align-self: center;
+    padding: clamp(2rem, 5vw, 5rem)
+        max(var(--editorial-gutter), calc((100vw - var(--editorial-width)) / 2));
+    padding-right: clamp(1.5rem, 4vw, 4rem);
+}
+.back,
+.homesLink,
+.offerLink,
+.chapter a {
+    text-underline-offset: 0.25em;
+}
+.eyebrow,
+.hero figcaption {
+    font: 600 0.74rem/1.5 var(--editorial-body);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.hero .eyebrow {
+    margin: 2rem 0 0;
+}
+.hero h1,
+.offer h2,
+.chapter h2 {
+    font-family: var(--editorial-display);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+.hero h1 {
+    font-size: clamp(2.8rem, 5vw, 5.5rem);
+    line-height: 1.02;
+    margin: 1rem 0;
+}
+.lede,
+.prose {
+    max-width: 65ch;
+    line-height: 1.65;
+}
+.homesLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.4rem;
+    background: var(--editorial-surface);
+    color: var(--editorial-ink);
+    border-radius: var(--editorial-radius);
+    padding: 0.8rem 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+.hero figure {
+    margin: 0;
+    position: relative;
+    min-height: clamp(21rem, 32vw, 36rem);
+}
+.hero figure img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero figcaption {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.6rem;
+    color: white;
+    background: rgb(15 30 24 / 85%);
+}
+.offer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding-block: clamp(1.8rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--editorial-border);
+}
+.offer h2,
+.chapter h2 {
+    margin: 0.35rem 0 1rem;
+    font-size: clamp(1.9rem, 3.5vw, 3rem);
+    line-height: 1.1;
+}
+.offerLink {
+    background: transparent;
+    border: none;
+    color: var(--editorial-accent);
+    padding: 0.6rem 0;
+    text-decoration: underline;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+.sample {
+    margin-top: 1rem;
+}
+.story,
+.chapter {
+    border-bottom: 1px solid var(--editorial-border);
+    padding-block: 1.5rem;
+}
+.story summary,
+.chapter summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.4rem 0;
+}
+.prose {
+    margin-block: 1rem;
+    overflow-wrap: anywhere;
+}
+.prose p + p,
+.prose img {
+    margin-top: 1rem;
+}
+.prose :is(h2, h3, h4) {
+    margin: 1.7rem 0 0.55rem;
+    font: 400 1.65rem/1.2 var(--editorial-display);
+}
+.prose :is(ul, ol) {
+    padding-inline-start: 1.4rem;
+}
+.prose a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--editorial-radius);
+}
+.chapter ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 2rem;
+    list-style: none;
+    padding: 0;
+}
+.chapter blockquote {
+    max-width: 62ch;
+    margin: 1.2rem 0;
+    line-height: 1.6;
+}
+.chapter cite {
+    font-size: 0.9rem;
+    color: var(--editorial-muted);
+}
+.page [id='group-homes'] {
+    scroll-margin-top: 2rem;
+}
+@media (max-width: 740px) {
+    .hero,
+    .offer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .hero figure {
+        min-height: 14rem;
+        order: -1;
+    }
+    .hero .eyebrow {
+        margin-top: 1rem;
+    }
+    .intro {
+        padding: 1.5rem var(--editorial-gutter) 2rem;
+    }
+    .offer {
+        gap: 0.3rem;
+    }
+}
+:global(body):has(.page) :global(dialog.kismet-popup) {
+    inset: 0;
+    margin: auto;
+    width: min(53rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    border-radius: 10px;
+}
+:global(body):has(.page) :global(.kismet-popup__card) {
+    --vr-background: #faf8f1;
+    --vr-text: #213e34;
+    --vr-text-muted: #40514a;
+}
+:global(body):has(.page) :global(.kismet-popup__eyebrow) {
+    font: 400 1rem/1.55 var(--editorial-body, sans-serif);
+    letter-spacing: 0;
+    text-transform: none;
+}
+:global(body):has(.page) :global(.kismet-popup__button) {
+    border-radius: 4px;
+    letter-spacing: 0;
+    text-transform: none;
+}
