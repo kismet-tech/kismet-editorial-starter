@@ -9,6 +9,7 @@
  * definition, and generateMetadata returns the definition-built set via
  * toNextMetadata (the stay query orders the definition's rentals).
  */
+import { env } from '@/env';
 import { InstalledLineOffer } from '@/themes/editorial/installed-line-offer';
 import { linePerkId } from '@/lib/kismet/line-award';
 import { kismetDataConfig } from '@/lib/kismet/config';
@@ -76,7 +77,7 @@ export default async function GroupDetailPage({ params, searchParams }: GroupPag
         group: group.slug,
     });
     const hasInstalledBinding = kismetDataConfig.mode === 'live' &&
-        Boolean(linePerkId(process.env.KISMET_LINE_OFFERS, group.collection.slug, group.id));
+        Boolean(linePerkId(env.KISMET_LINE_OFFERS, group.collection.slug, group.id));
     const pinnedIds = hasInstalledBinding ? undefined : group.landingPage?.offer?.scope;
     const eligible = pinnedIds?.lineId === group.id ? new Set(pinnedIds.productIds) : null;
     const products = eligible ? members.filter(member => eligible.has(member.id)) : members;

@@ -2,7 +2,12 @@ import type { GuestSelf } from '@kismet-tech/sdk/contracts';
 
 export function linePerkId(settings: string | undefined, collection: string, lineId: string): string | undefined {
     if (!settings) return;
-    const mapping = JSON.parse(settings);
+    let mapping;
+    try {
+        mapping = JSON.parse(settings);
+    } catch {
+        return undefined;
+    }
     const value = mapping?.[collection]?.[lineId];
     return typeof value === 'string' && value.trim() ? value.trim() : undefined;
 }

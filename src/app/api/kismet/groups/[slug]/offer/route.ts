@@ -1,3 +1,4 @@
+import { env } from '@/env';
 import type { GuestSelf } from '@kismet-tech/sdk/contracts';
 import { isKismetGuestAuthConfigured, kismetAuth } from '@/lib/kismet/auth';
 import { kismetDataConfig } from '@/lib/kismet/config';
@@ -10,12 +11,12 @@ const reply = (offer: ReturnType<typeof readLineOffer>, status = 200) => Respons
 
 export async function GET(request: Request, context: { params: Promise<{ slug: string }> }) {
     const { apiKey, baseUrl, mode } = kismetDataConfig;
-    if (mode !== 'live' || !process.env.KISMET_LINE_OFFERS || !isKismetGuestAuthConfigured()) return reply(null);
+    if (mode !== 'live' || !env.KISMET_LINE_OFFERS || !isKismetGuestAuthConfigured()) return reply(null);
     try {
         const group = await getBookableProductGroup((await context.params).slug);
         if (!group) return reply(null, 404);
         const collection = group.collection.slug;
-        const perk = linePerkId(process.env.KISMET_LINE_OFFERS, collection, group.id);
+        const perk = linePerkId(env.KISMET_LINE_OFFERS, collection, group.id);
         if (!perk) return reply(null);
         const session = await kismetAuth(request).me(request);
         if (!session.ok) return reply(null, session.status);
@@ -31,7 +32,7 @@ export async function GET(request: Request, context: { params: Promise<{ slug: s
             if (!response.ok) return reply(null, 502);
             const offer = readLineOffer(await response.json(), award.id, collection, environment,
                 new Set(award.propertyIds).size, Date.now());
-            if (offer) return reply(offer);
+            if (offer) return reply(env.KISMET_BOOKING_MODE === 'TEST' ? { ...offer, href: null } : offer);
         }
         return reply(null);
     } catch {

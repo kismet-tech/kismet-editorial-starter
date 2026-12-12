@@ -11,6 +11,15 @@ const optionalFlag = (name, purpose) => ({
     fix: 'Set ' + name + ' to true or false.',
 });
 export const siteEnvSettings = defineSiteEnv([
+    {
+        name: 'KISMET_LINE_OFFERS',
+        scope: 'server',
+        secret: false,
+        requiredWhen: 'never',
+        example: '{}',
+        purpose: 'Map each collection and published Group ID to its booking-discount perk ID.',
+        fix: 'Set a JSON object keyed by collection slug and Group ID or leave the setting empty.',
+    },
     optionalFlag(
         'KISMET_GOOGLE_SIGN_IN_ENABLED',
         'Enable hosted Google sign-in on a registered partner origin.'

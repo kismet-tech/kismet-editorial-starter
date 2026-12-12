@@ -12,6 +12,7 @@ import { kismetCreateEnvOptions } from '@kismet-tech/sdk/env';
 
 /** The settings as code reads them; names match KISMET_ENV_SETTINGS (KIS-18849). */
 export interface KismetSiteEnv {
+    readonly KISMET_LINE_OFFERS?: string;
     readonly KISMET_GOOGLE_SIGN_IN_ENABLED?: 'true' | 'false';
     readonly KISMET_PARTNER_PASSKEY_ENABLED?: 'true' | 'false';
     readonly KISMET_TEST_PASSKEY_HOSTED_ORIGIN?: string;
