@@ -96,7 +96,8 @@ export async function SiteFooter() {
     const discovery = (
         <RecipeExample recipeId="ai-readable-site" className="shell footer-bottom">
             <span id="site-intelligence">
-                Machine-readable: <Link href="/llms.txt">llms.txt</Link> ·{' '}
+                <Link href="/for-agents">Connect an AI agent</Link> ·{' '}
+                <Link href="/llms.txt">llms.txt</Link> ·{' '}
                 <Link href="/robots.txt">robots.txt</Link>
             </span>
             <span>{dataDisclosure} · No live booking action</span>

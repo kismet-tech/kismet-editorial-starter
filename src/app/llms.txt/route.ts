@@ -59,6 +59,7 @@ export async function GET() {
             {
                 title: 'About this site',
                 entries: [
+                    { name: 'Connect an AI agent', url: '/for-agents' },
                     { name: 'About', url: '/about' },
                     { name: 'Contact', url: '/contact' },
                     { name: 'Frequently asked questions', url: '/faq' },
