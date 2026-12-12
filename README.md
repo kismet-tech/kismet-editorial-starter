@@ -34,3 +34,9 @@ The site serves /llms.txt, /robots.txt, /.well-known/poppy.json, /.well-known/oa
 Run `npm run typecheck` and `npm run build` in the clone. After deploying, run `npm run check:site -- https://your-preview-host --env preview`. Open an actual listing from search, verify the home and dates, and check its public discovery links.
 
 Coding agents can use the bundled Kismet developer skills in `.agents/skills` for catalog and semantic search, guest accounts, sandbox booking, fixtures, tracking and validation. The [Kismet Themes app](https://kismet-themes-app.vercel.app) distributes the separate theme-switching plugin. When changing a customized site, work on a preview branch and review the proposed edits before promotion.
+
+### Member offers on a Group
+
+Configure guest sign-in and connected catalog reads, publish the Group, and bind its ID to an installed booking-discount perk in the server-only `KISMET_LINE_OFFERS` setting (see `.env.example`). Pin the perk to homes in that Group. Enable branded award pages for the collection. Kismet issues guest awards under the operator’s configured policy.
+
+A guest with a redeemable award sees its current terms on the Group and in the opening dialog. Kismet supplies the value, conditions and booking deadline. A LIVE award can lead to the collection’s branded award page for dated pricing and checkout. TEST awards display terms only. An expired, claimed, out-of-scope or unavailable award leaves the Group browsable. Verify with an awarded guest and an ineligible guest before publishing a campaign. Run the scope and handoff checks with `node --experimental-strip-types --test tests/line-award.test.mjs`.

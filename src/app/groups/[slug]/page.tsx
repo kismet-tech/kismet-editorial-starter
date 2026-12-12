@@ -9,6 +9,9 @@
  * definition, and generateMetadata returns the definition-built set via
  * toNextMetadata (the stay query orders the definition's rentals).
  */
+import { InstalledLineOffer } from '@/themes/editorial/installed-line-offer';
+import { linePerkId } from '@/lib/kismet/line-award';
+import { kismetDataConfig } from '@/lib/kismet/config';
 import { notFound } from 'next/navigation';
 import { definePage, KismetPageType } from '@kismet-tech/sdk';
 import { toNextMetadata } from '@kismet-tech/sdk/next';
@@ -72,7 +75,9 @@ export default async function GroupDetailPage({ params, searchParams }: GroupPag
         ...vacationRentalListOptionsFromStayQuery(stayQuery),
         group: group.slug,
     });
-    const pinnedIds = group.landingPage?.offer?.scope;
+    const hasInstalledBinding = kismetDataConfig.mode === 'live' &&
+        Boolean(linePerkId(process.env.KISMET_LINE_OFFERS, group.collection.slug, group.id));
+    const pinnedIds = hasInstalledBinding ? undefined : group.landingPage?.offer?.scope;
     const eligible = pinnedIds?.lineId === group.id ? new Set(pinnedIds.productIds) : null;
     const products = eligible ? members.filter(member => eligible.has(member.id)) : members;
     const groupPageDefinition = await loadGroupPageDefinition(group);
@@ -94,6 +99,7 @@ export default async function GroupDetailPage({ params, searchParams }: GroupPag
                 <starterTheme.Group
                     group={group}
                     related={siblings}
+                    memberOffer={hasInstalledBinding ? <InstalledLineOffer slug={group.slug} /> : undefined}
                     count={products.length}
                     search={<starterTheme.Search groups={[group, ...siblings.filter(isDestination)]} initialGroup={group.slug} />}
                     results={
