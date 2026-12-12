@@ -1,3 +1,4 @@
+import { isDestination } from '@/lib/kismet/catalog-line';
 /**
  * Phase 3B homepage: Kismet-SDK/docs/evaluation/kismet-page-complete-fixtures-plan.md.
  *
@@ -58,7 +59,7 @@ async function HomeBody() {
                 </nav>
             </header>
             {/* The homepage search leads to the /properties/ results route (content/search-linkage). */}
-            <SearchPanel groups={bookableProductGroups} />
+            <SearchPanel groups={bookableProductGroups.filter(isDestination)} />
             <RecipeExample recipeId="catalog-list" subject={manager} subjects={featuredRentals}>
                 <ProvenancePropertyResults
                     products={featuredRentals}
@@ -108,7 +109,7 @@ export default async function HomePage({
         orderedVacationRentalsFromStayResults(rentals, availability, stay.sort),
         availability
     );
-    const destinations = groups.map(({ name, slug, media, classification }) => ({
+    const destinations = groups.filter(isDestination).map(({ name, slug, media, classification }) => ({
         name,
         href:
             resolveEntityHref({ entity: { type: 'bookable_product_group', slug } }, { links }) ??
@@ -128,7 +129,7 @@ export default async function HomePage({
         <Kismet.Page {...pageProps}>
             <starterTheme.Home
                 destinations={destinations}
-                search={<starterTheme.Search groups={groups} />}
+                search={<starterTheme.Search groups={groups.filter(isDestination)} />}
                 count={featuredRentals.length}
                 results={
                     <RecipeExample

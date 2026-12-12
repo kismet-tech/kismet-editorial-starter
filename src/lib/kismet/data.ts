@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { readPublishedGroups } from './published-groups';
 import { readCatalogPages } from './public-catalog-reads';
 import { isPublishedSlug } from './published-slugs';
 
@@ -35,6 +36,8 @@ export type KismetArticleDetail = Article & {
     readonly featuredVacationRentalIds?: readonly string[];
 };
 export type KismetGroupDetail = BookableProductGroup & {
+    readonly line?: { readonly id: string; readonly type: string };
+    readonly landingPage?: import('./line-landing-preview').LineLandingPreview;
     readonly content?: {
         readonly bodyHtml?: string;
         readonly faqs: readonly { readonly question: string; readonly answerHtml: string }[];
@@ -153,8 +156,13 @@ export async function getCollectionAvailability(
 }
 
 export async function listBookableProductGroups(): Promise<BookableProductGroup[]> {
-    const client = await getDataClient();
-    return readCatalogPages((cursor) => client.bookableProductGroup.list({ cursor, limit: 50 }));
+    if (client) {
+        const collection = kismetDataConfig.collection ?? (await readLiveCredential(client)).collection.slug;
+        const access = { collection, apiKey: kismetDataConfig.apiKey!, baseUrl: kismetDataConfig.baseUrl! };
+        return readCatalogPages(cursor => readPublishedGroups(access, cursor));
+    }
+    const fixture = await getDataClient();
+    return readCatalogPages(cursor => fixture.bookableProductGroup.list({ cursor, limit: 50 }));
 }
 
 export const getBookableProductGroup = cache(async function getBookableProductGroup(

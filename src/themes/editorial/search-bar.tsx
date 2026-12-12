@@ -12,6 +12,7 @@ import { searchLabels } from './search-labels';
 import styles from './search-bar.module.css';
 
 type Props = {
+    initialGroup?: string;
     groups: readonly { id: string; slug: string; name: string }[];
     navigate?: (path: string) => void;
     stayRouter?: NonNullable<Parameters<typeof useStayQuery>[0]>['router'];
@@ -24,8 +25,10 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
     timeZone: 'UTC',
 });
 
-export function StaySearchBar({ groups, navigate, stayRouter, labels = searchLabels }: Props) {
+export function StaySearchBar({ groups, initialGroup, navigate, stayRouter, labels = searchLabels }: Props) {
     const [stay, setStay] = useStayQuery({ router: stayRouter });
+    const [draftGroup, setDraftGroup] = useState<string>();
+    const selectedGroup = initialGroup ? (draftGroup ?? initialGroup) : (stay.group ?? '');
     const [ask, setAsk] = useState(false);
     const [dateField, setDateField] = useState<'arrival' | 'departure' | null>(null);
     const [draft, setDraft] = useState<{ arrival: string; range: string } | null>(null);
@@ -94,7 +97,7 @@ export function StaySearchBar({ groups, navigate, stayRouter, labels = searchLab
             const q = String(fields.get('q') ?? '').trim();
             if (q) {
                 const params = new URLSearchParams({ q });
-                for (const [key, value] of stayQueryToSearchParams(stay)) {
+                for (const [key, value] of stayQueryToSearchParams({ ...stay, group: selectedGroup || undefined })) {
                     if (key !== 'q') params.append(key, value);
                 }
                 openResults(`/properties/discover?${params}`, event);
@@ -160,10 +163,12 @@ export function StaySearchBar({ groups, navigate, stayRouter, labels = searchLab
                                 className={styles.destinationSelect}
                                 name="group"
                                 aria-labelledby={`${id}-destination`}
-                                value={stay.group ?? ''}
-                                onChange={(event) =>
-                                    setStay({ group: event.currentTarget.value || undefined })
-                                }
+                                value={selectedGroup}
+                                onChange={(event) => {
+                                    const value = event.currentTarget.value;
+                                    if (initialGroup) setDraftGroup(value);
+                                    else setStay({ group: value || undefined });
+                                }}
                             >
                                 <option value="">{labels.anywhere}</option>
                                 {groups.map((group) => (

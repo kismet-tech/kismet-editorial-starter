@@ -114,3 +114,9 @@ Import `@kismet-tech/fixtures/guest-checkout.css` with your app's global styles.
 A recognized guest starts with `guest.state = 'verification-required'`. Mount your sign-in UI in `guest.signIn`, then reread the same-origin session once verification completes. A verified server session supplies the display name and optional masked card. A masked card only describes the account. It grants no ability to charge a stored payment method. The server authorizes the quote, rail, due-now amount and schedule. Render the receipt only from server evidence that reconciles the captured amount and currency with the reservation.
 
 The gallery demonstrates these states with sample quotes, an on-screen verification code and disabled processor-field examples. The standard-rate connected TEST example requires the released SDK and Fixtures pair and an enabled TEST collection.
+
+## Group landing pages
+
+Every published Group uses the theme’s `Group` component. The Group supplies its name, introduction, hero, published rich-text story, FAQs, guide entries, reviews and child collections. Write a short description for the hero and put the longer narrative and inline collection images in `content.bodyHtml`. Editorial renders populated sections and supports a text-only layout when a hero is absent. Homes come from the Group member read. Their filters, map, dates and drawer use the same results fixture as search.
+
+The optional seasonal offer in this starter demonstrates a proposed preview contract. Its Group ID must match the offer scope, and only its pinned homes appear. The preview popup shows an illustrative comparison. Live member pricing requires an eligible quote.

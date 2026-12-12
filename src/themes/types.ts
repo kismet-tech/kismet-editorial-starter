@@ -1,3 +1,4 @@
+import type { KismetGroupDetail } from '@/lib/kismet/data';
 import type { BookableProductResultsMapProps } from '@kismet-tech/fixtures';
 import type { ComponentType, ReactNode } from 'react';
 
@@ -9,6 +10,7 @@ export type ThemeDestination = {
 };
 
 export type ThemeSearchProps = {
+    readonly initialGroup?: string;
     readonly groups: readonly {
         readonly id: string;
         readonly name: string;
@@ -49,7 +51,16 @@ export type ThemeLogo = {
     readonly height: number;
 };
 
+export type ThemeGroupProps = {
+    readonly group: KismetGroupDetail;
+    readonly search: ReactNode;
+    readonly results: ReactNode;
+    readonly count: number;
+    readonly related: readonly { id: string; slug: string; name: string }[];
+};
+
 export type StarterTheme = {
+    readonly Group: ComponentType<ThemeGroupProps>;
     readonly bodyClassName: string;
     readonly brandName: string;
     readonly Header: ComponentType<{

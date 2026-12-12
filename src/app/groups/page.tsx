@@ -22,9 +22,9 @@ async function GroupIndexBody() {
         <main id="main-content" className="results-page">
             <header className="results-page-header">
                 <p className="eyebrow">{manager.name}</p>
-                <h1>Choose the coast by feeling.</h1>
+                <h1>Explore our collections</h1>
                 <p className="lede">
-                    Explore each published collection and its complete Elements experience.
+                    Find homes by destination or by the kind of stay you have in mind.
                 </p>
             </header>
             <RecipeExample recipeId="group-index" subjects={bookableProductGroups}>

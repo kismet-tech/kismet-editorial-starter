@@ -1,3 +1,4 @@
+import { isDestination } from '@/lib/kismet/catalog-line';
 /**
  * Booking-site navigation for the complete recipe showcase.
  * Reference: Kismet-SDK/thoughts/ledgers/LEDGER-kismet-recipe-conformance.md.
@@ -17,7 +18,7 @@ export async function SiteHeader() {
     const guestAuthConfigured = isKismetGuestAuthConfigured();
 
     if (starterTheme) {
-        const destinations = (await listBookableProductGroups()).map(({ name, slug }) => ({
+        const destinations = (await listBookableProductGroups()).filter(isDestination).map(({ name, slug }) => ({
             name,
             href:
                 resolveEntityHref(
