@@ -4,7 +4,7 @@ import { MemberOffer } from './group-member-offer';
 import editorial from './editorial.module.css';
 import styles from './group.module.css';
 
-export function EditorialGroup({ group, search, results, count, related }: ThemeGroupProps) {
+export function EditorialGroup({ group, search, results, count, related, memberOffer }: ThemeGroupProps) {
     const landing = group.landingPage;
     const campaign =
         landing?.mode === 'review' &&
@@ -48,7 +48,7 @@ export function EditorialGroup({ group, search, results, count, related }: Theme
                 )}
             </header>
             <div className={editorial.content}>
-                {campaign && (
+                {memberOffer ?? (campaign && (
                     <section className={styles.offer} aria-label={campaign.offer.sectionTitle}>
                         <div>
                             <p className={styles.eyebrow}>{campaign.offer.label}</p>
@@ -59,7 +59,7 @@ export function EditorialGroup({ group, search, results, count, related }: Theme
                             <MemberOffer campaign={campaign} pathname={'/groups/' + group.slug} />
                         </div>
                     </section>
-                )}
+                ))}
                 {(story || paragraphs.length > 0) && (
                     <details className={styles.story}>
                         <summary>About {group.name}</summary>

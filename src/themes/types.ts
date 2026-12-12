@@ -53,6 +53,7 @@ export type ThemeLogo = {
 
 export type ThemeGroupProps = {
     readonly group: KismetGroupDetail;
+    readonly memberOffer?: ReactNode;
     readonly search: ReactNode;
     readonly results: ReactNode;
     readonly count: number;

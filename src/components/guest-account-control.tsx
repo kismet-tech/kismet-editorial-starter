@@ -150,6 +150,7 @@ export function GuestAccountControl({
             await auth.verify(challenge.challengeId, { code, kidSid });
             await guestSavesStore?.setSignedIn(true);
             setAccount(await guest.getSelf());
+            window.dispatchEvent(new Event('kismet-guest-changed'));
             setOfferEnrollment(passkeyEnabled);
             setChallenge(null);
             setCode('');
@@ -167,6 +168,7 @@ export function GuestAccountControl({
             await auth.logout();
             await guestSavesStore?.setSignedIn(false);
             setAccount(null);
+            window.dispatchEvent(new Event('kismet-guest-changed'));
             setOfferEnrollment(false);
             setOpen(false);
             setChallenge(null);
