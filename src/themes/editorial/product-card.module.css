@@ -3,7 +3,7 @@
     background: var(--editorial-surface, #fff);
     color: var(--editorial-ink, #171717);
     border: 1px solid var(--editorial-border, #dedede);
-    border-radius: var(--product-card-radius, 0.75rem);
+    border-radius: var(--product-card-radius, var(--editorial-card-radius, 0px));
 }
 .media {
     position: relative;

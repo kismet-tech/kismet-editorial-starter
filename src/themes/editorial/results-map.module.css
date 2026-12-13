@@ -96,7 +96,7 @@
     overflow: hidden;
     padding: 0;
     border: 1px solid var(--map-preview-border, #d7ddd5);
-    border-radius: var(--map-preview-radius, 6px) !important;
+    border-radius: var(--map-preview-radius, var(--editorial-card-radius, 0px)) !important;
     background: var(--map-pin-surface, #fffdf9);
     box-shadow: var(--map-preview-shadow, 0 8px 22px #182d2740) !important;
 }

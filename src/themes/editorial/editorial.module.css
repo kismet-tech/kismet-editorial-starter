@@ -17,6 +17,8 @@
     --editorial-gutter: clamp(1.25rem, 2vw, 1.5rem);
     --editorial-section-gap: clamp(2rem, 5vw, 4.25rem);
     --editorial-radius: 0.25rem;
+    --editorial-card-radius: 0px;
+    --kismet-card-image-radius: var(--editorial-card-radius);
     --editorial-header-height: 4.55rem;
     --editorial-hero-height: clamp(27rem, 60svh, 42rem);
     --editorial-property-hero-height: clamp(30rem, 76svh, 51rem);
@@ -209,7 +211,7 @@
     aspect-ratio: 1.46;
     overflow: hidden;
     isolation: isolate;
-    border-radius: var(--editorial-radius);
+    border-radius: var(--editorial-card-radius);
     background: var(--editorial-accent);
     color: var(--editorial-hero-text);
 }
@@ -302,8 +304,9 @@
     letter-spacing: -0.025em !important;
 }
 
-.listings :global([data-kismet-contract='property-card'] a > div) {
-    border-radius: var(--editorial-radius);
+/* The fixture sets the card frame radius inline. Keep its photo and frame aligned. */
+.theme :global([data-kismet-property-card]) {
+    border-radius: var(--kismet-card-radius, var(--editorial-card-radius)) !important;
 }
 
 .theme :global([data-kismet-contract='property-card'] a > div:has(> h3)) {
