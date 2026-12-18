@@ -33,3 +33,27 @@
         padding-inline: 0.5rem;
     }
 }
+
+/* Keep the fixture visible on SSR, timeout and unsupported browsers. */
+.detail { display: contents; }
+.explorer { display: none; }
+@supports selector(:has(*)) {
+    /* A display:none iframe cannot size its canvas or fetch the first tiles. */
+    .explorer:has([data-kismet-map-frame="loading"]) {
+        display: block;
+        visibility: hidden;
+        position: fixed;
+        inset: 0 auto auto 0;
+        width: min(80rem, 100%);
+        pointer-events: none;
+    }
+    .detail:has(> .explorer [data-kismet-map-frame="ready"]) :global(.kismet-fixture-detail__location) {
+        display: none;
+    }
+    .explorer:has([data-kismet-map-frame="ready"]) {
+        display: block;
+        width: 100%;
+        max-width: 80rem;
+        margin: 2rem auto;
+    }
+}

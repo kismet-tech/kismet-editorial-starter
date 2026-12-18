@@ -5,6 +5,9 @@
  * navigation for server-driven filter/sort updates.
  */
 'use client';
+import { ManagedLocationMap } from '../../../vendor/kismet-map/managed-map';
+import mapStyles from '@/themes/editorial/location-map.module.css';
+
 
 // The certified cards inside ProvenancePropertyResults / ProvenanceGroupDetail declare
 // property-card@1 themselves (KIS-18719); this marker maps their id to this file.
@@ -172,7 +175,7 @@ export function ProvenancePropertyDetail({
     const onReserve = useConfiguredCheckoutHandoff();
     // KIS-18814: the booking rail reads this site's own data routes (kismet-elements #944).
     // KIS-23493: the Location map draws Kismet's tiles, not Google's.
-    return (
+    const detail = (
         <BookableProductDetail
             basemapUrl={KISMET_BASEMAP_URL}
             {...props}
@@ -186,6 +189,25 @@ export function ProvenancePropertyDetail({
             onReserve={onReserve}
             onShare={shareProperty}
         />
+    );
+    // The pinned detail fixture owns its Location block and has no render-map
+    // slot. Preserve the entire product and the native section until ready.
+    if (!props.product.location?.geo) return detail;
+    return (
+        <div className={mapStyles.detail}>
+            {detail}
+            <section className={mapStyles.explorer} aria-label="Explore location">
+                <header className={mapStyles.heading}>
+                    <div>
+                        <h2>Location</h2>
+                        <p>{[props.product.location.locality, props.product.location.region].filter(Boolean).join(', ')}</p>
+                    </div>
+                </header>
+                <ManagedLocationMap product={props.product} testOrigin={process.env.NEXT_PUBLIC_KISMET_MAP_TEST_ORIGIN}>
+                    {null}
+                </ManagedLocationMap>
+            </section>
+        </div>
     );
 }
 
