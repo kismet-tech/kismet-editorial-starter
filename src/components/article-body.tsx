@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import type { Article } from '@kismet-tech/sdk/contracts';
 
 type ArticleBlock = Article['body'][number];

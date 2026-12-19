@@ -4,7 +4,7 @@
  */
 import type { ArticleSummary } from '@kismet-tech/sdk';
 import { Kismet } from '@kismet-tech/sdk/react';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { resolveEntityHref, type WlLinkContext } from '@kismet-tech/sdk/links';
 import { RecipeContract } from '@/components/recipes/recipe-example';
 

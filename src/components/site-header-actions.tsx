@@ -7,7 +7,7 @@
  * Next sites (home-team-site SiteMenuDrawer); "List your home" lives in the drawer
  * instead of competing with booking in the bar.
  */
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';

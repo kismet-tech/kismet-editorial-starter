@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import type { ThemePropertyProps } from '@/themes/types';
 import { copy } from './profile';
 import styles from './editorial.module.css';

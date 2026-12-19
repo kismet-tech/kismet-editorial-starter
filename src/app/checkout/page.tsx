@@ -6,7 +6,7 @@
  * in the route key (the query string), so the loader and the body see exactly
  * the handoff the checkout link carried.
  */
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { definePage, KismetPageExposure, KismetPageType } from '@kismet-tech/sdk';
 import {
     createConfiguredCheckoutFixtureAuthority,

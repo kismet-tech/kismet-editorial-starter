@@ -3,7 +3,7 @@ import { isDestination } from '@/lib/kismet/catalog-line';
  * Booking-site navigation for the complete recipe showcase.
  * Reference: Kismet-SDK/thoughts/ledgers/LEDGER-kismet-recipe-conformance.md.
  */
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { dataMode, getManager, listBookableProductGroups } from '@/lib/kismet/data';
 import { resolveEntityHref } from '@kismet-tech/sdk/links';
 import { RecipeExample } from '@/components/recipes/recipe-example';

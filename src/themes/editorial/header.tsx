@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import type { ReactNode } from 'react';
 import type { ThemeDestination } from '@/themes/types';
 import { Wordmark } from './wordmark';
