@@ -5,7 +5,7 @@
  * it is not its own indexable page.
  * Reference: Kismet-SDK/docs/evaluation/decisions.md (D27).
  */
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { kismetPageRoutes } from '@/lib/kismet/routes';
 import { loadAvailabilityPageDefinition } from '@/lib/kismet/page-definitions';
 import { RecipeExample } from '@/components/recipes/recipe-example';

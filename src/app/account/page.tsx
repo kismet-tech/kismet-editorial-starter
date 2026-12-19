@@ -7,7 +7,7 @@
  * stays out of indexes (robots noindex) and never ships a share card.
  */
 import { definePage, KismetPageExposure, KismetPageType } from '@kismet-tech/sdk';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { kismetPageRoutes, siteDefinition } from '@/lib/kismet/routes';
 import { canonicalSiteOrigin } from '@/lib/kismet/site-origin';
 import { GuestAccountControl } from '@/components/guest-account-control';

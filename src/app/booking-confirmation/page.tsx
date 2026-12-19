@@ -17,7 +17,7 @@
  * both surfaces; the validated query rides in the route key.
  * Reference: Kismet-SDK/docs/evaluation/kismet-page-complete-fixtures-plan.md.
  */
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { definePage, KismetPageExposure, KismetPageType } from '@kismet-tech/sdk';
 import type { KismetNextPageBodyProps } from '@kismet-tech/sdk/next/server';
 import { kismetPageRoutes } from '@/lib/kismet/routes';

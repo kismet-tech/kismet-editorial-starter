@@ -6,7 +6,7 @@ import { isDestination } from '@/lib/kismet/catalog-line';
  * generateMetadata (title, canonical, share card) and the <Kismet.Page> body,
  * so the canonical JSON-LD graph ships from the same definition.
  */
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { KismetPageType } from '@kismet-tech/sdk';
 import { Kismet, type KismetPagePropsFor } from '@kismet-tech/sdk/react';
 import { resolveEntityHref } from '@kismet-tech/sdk/links';

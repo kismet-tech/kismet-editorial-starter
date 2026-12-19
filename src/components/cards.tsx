@@ -2,7 +2,7 @@
 import type { ArticleSummary, VacationRentalDetail, VacationRentalSummary } from '@kismet-tech/sdk';
 import { VacationRentalCard } from '@kismet-tech/fixtures';
 import { Kismet } from '@kismet-tech/sdk/react';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { RecipeExample } from './recipes/recipe-example';
 
 export function PropertyCard({

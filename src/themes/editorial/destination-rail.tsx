@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { useEffect, useRef, useState } from 'react';
 import type { ThemeDestination } from '@/themes/types';
 import { copy } from './profile';
