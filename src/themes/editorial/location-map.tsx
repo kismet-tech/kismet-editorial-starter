@@ -1,4 +1,5 @@
 'use client';
+import { ManagedLocationMap } from "../../../vendor/kismet-map/managed-map";
 import { BookableProductLocationMap } from '@kismet-tech/fixtures';
 import type { ComponentProps } from 'react';
 import styles from './location-map.module.css';
@@ -40,11 +41,16 @@ export function PropertyLocationMap(props: ComponentProps<typeof BookableProduct
                     )}
                 </header>
             )}
-            <BookableProductLocationMap
-                {...props}
-                showHeading={false}
-                basemapUrl={props.basemapUrl ?? 'https://maps.kismet.travel/v1'}
-            />
+            <ManagedLocationMap
+                product={props.product}
+                testOrigin={process.env.NEXT_PUBLIC_KISMET_MAP_TEST_ORIGIN}
+            >
+                <BookableProductLocationMap
+                    {...props}
+                    showHeading={false}
+                    basemapUrl={props.basemapUrl ?? 'https://maps.kismet.travel/v1'}
+                />
+            </ManagedLocationMap>
         </>
     );
 }
