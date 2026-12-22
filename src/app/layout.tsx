@@ -1,3 +1,4 @@
+import { fateLink } from "@/lib/site-fate";
 import { GuestReturnBoundary } from '@/components/guest-return-boundary';
 // Reference: Kismet-SDK/docs/evaluation/decisions.md (D27).
 import Script from 'next/script';
@@ -30,11 +31,12 @@ import './globals.css';
 // share-card surface, and Next replaces rather than merges layout openGraph.
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+    const fate = await fateLink();
     const kismetTrackerCollection = await getTrackerCollection();
     // KIS-18819: the site's declared routes, loaded once per request, answer every Fixtures link.
     const siteLinkContext = await getSiteLinkContext();
     return (
-        <html lang="en"><head><link rel="mcp-server" href="/.well-known/mcp.json" /></head>
+        <html lang="en"><head>{fate && <link {...fate} />}<link rel="mcp-server" href="/.well-known/mcp.json" /></head>
             <body
                 className={`kismet-scope  ${starterTheme?.bodyClassName ?? ''}`}
             >
