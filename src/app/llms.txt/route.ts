@@ -1,10 +1,11 @@
+import { addFateHint } from "@/lib/site-fate";
 /** Phase 3B agent surface: Kismet-SDK/docs/evaluation/kismet-page-complete-fixtures-plan.md. */
 import { Kismet } from '@kismet-tech/sdk/react';
 import { getManager, listArticles, listBookableProductGroups, listVacationRentals } from '@/lib/kismet/data';
 import { agentEntry } from '@/lib/agent-site';
 import { canonicalSiteOrigin } from '@/lib/kismet/site-origin';
 
-export async function GET() {
+export async function GET(request: Request) {
     const siteOrigin = canonicalSiteOrigin();
     const [manager, vacationRentals, articles, groups] = await Promise.all([
         getManager(),
@@ -74,10 +75,13 @@ export async function GET() {
             },
         ],
     });
-    return new Response(body, {
+    const response = new Response(body, {
         headers: {
             'content-type': 'text/plain; charset=utf-8',
             'cache-control': 'public, max-age=300',
         },
     });
+  return addFateHint(request, response, "llms");
 }
+
+export const dynamic = "force-dynamic";

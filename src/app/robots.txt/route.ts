@@ -1,4 +1,4 @@
-import type { MetadataRoute } from 'next';
+import { addFateHint } from "@/lib/site-fate";
 // SDK PR #151: aiRobots is environment-aware and lives on /server, not the
 // /react entry — a server-only route must never pull in the client Provider's
 // React tree. resolveKismetEnvironment ships from the root entry (KIS-18847).
@@ -7,7 +7,7 @@ import { aiRobots } from '@kismet-tech/sdk/server';
 import { connectorBriefUrl } from '@/lib/kismet/connector-brief';
 import { canonicalSiteOrigin } from '@/lib/kismet/site-origin';
 
-export default function robots(): MetadataRoute.Robots {
+export async function GET(request: Request) {
     /** Phase 3B agent surface: Kismet-SDK/docs/evaluation/kismet-page-complete-fixtures-plan.md. */
     const siteUrl = canonicalSiteOrigin();
     // The host decides (KISMET_ENVIRONMENT, then VERCEL_ENV, ... then NODE_ENV): KIS-18847/KIS-18849.
@@ -35,12 +35,18 @@ export default function robots(): MetadataRoute.Robots {
         // MetadataRoute.Robots conversion, not be dropped like an unknown line.
         if (name === 'disallow' && value) rules.get(currentAgent)?.disallow.push(value);
     }
-    return {
-        rules: [...rules].map(([userAgent, directives]) => ({
-            userAgent,
-            ...(directives.allow.length > 0 ? { allow: directives.allow } : {}),
-            ...(directives.disallow.length > 0 ? { disallow: directives.disallow } : {}),
-        })),
-        ...(sitemap ? { sitemap } : {}),
-    };
+    // Preserve the prior Next metadata serializer's directives. It drops comments,
+    // so emit the text response here before appending the opt-in manifest marker.
+    let text = '';
+    for (const [userAgent, { allow, disallow }] of rules) {
+        text += 'User-Agent: ' + userAgent + '\n';
+        for (const item of allow) text += 'Allow: ' + item + '\n';
+        for (const item of disallow) text += 'Disallow: ' + item + '\n';
+        text += '\n';
+    }
+    if (sitemap) text += 'Sitemap: ' + sitemap + '\n';
+    const response = new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    return addFateHint(request, response, 'robots');
 }
+
+export const dynamic = "force-dynamic";

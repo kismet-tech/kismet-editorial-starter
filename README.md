@@ -40,3 +40,7 @@ Coding agents can use the bundled Kismet developer skills in `.agents/skills` fo
 Configure guest sign-in and connected catalog reads, publish the Group, and bind its ID to an installed booking-discount perk in the server-only `KISMET_LINE_OFFERS` setting (see `.env.example`). Pin the perk to homes in that Group. Enable branded award pages for the collection. Kismet issues guest awards under the operator’s configured policy.
 
 A guest with a redeemable award sees its current terms on the Group and in the opening dialog. Kismet supplies the value, conditions and booking deadline. A LIVE award can lead to the collection’s branded award page for dated pricing and checkout. TEST awards display terms only. An expired, claimed, out-of-scope or unavailable award leaves the Group browsable. Verify with an awarded guest and an ineligible guest before publishing a campaign. Run the scope and handoff checks with `node --experimental-strip-types --test tests/line-award.test.mjs`.
+
+## Optional public catalog
+
+[Configure Fate discovery](docs/fate-discovery.md) only for an approved production site. It is disabled by default.
