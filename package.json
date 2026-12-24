@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "check:site": "kismet check"
@@ -14,7 +14,7 @@
     "@kismet-tech/sdk": "0.2.1-beta.4-installation-connect.20261209.2",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@tailwindcss/postcss": "4.1.18",
-    "next": "16.3.5",
+    "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "tailwindcss": "4.1.18"
