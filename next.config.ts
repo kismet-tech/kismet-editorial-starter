@@ -50,24 +50,18 @@ const nextConfig: NextConfig = {
         },
     },
     allowedDevOrigins: allowedDevelopmentOrigins(process.env),
+    // Keep the default bundler (Turbopack): `--webpack` turns off Next's immutable static
+    // assets, so pages opened before a deploy lose their stylesheets (KIS-27402).
     turbopack: {
         root: process.cwd(),
-    },
-    webpack(clientOrServerConfig, { isServer }) {
         // KIS-21552: the SDK main entry (@kismet-tech/sdk) carries the browser-safe
         // guest-journey tool registrar (registerGuestJourneyActions, SDK #494), but the
-        // same entry module also statically imports fs/path for its CLI static-export
-        // checker. Client code mounting the journey tools therefore needs the standard
-        // isomorphic-package fallback: client bundles resolve fs/path to an empty module
-        // (that checker code never runs in a browser); server builds are untouched.
-        if (!isServer) {
-            clientOrServerConfig.resolve.fallback = {
-                ...clientOrServerConfig.resolve.fallback,
-                fs: false,
-                path: false,
-            };
-        }
-        return clientOrServerConfig;
+        // same entry also imports fs/path for its CLI static-export checker. That code
+        // never runs in a browser, so client bundles get an empty module for fs.
+        // Turbopack supplies its own browser version of path. Server builds are untouched.
+        resolveAlias: {
+            fs: { browser: './src/lib/empty-browser-module.cjs' },
+        },
     },
     async rewrites() {
         // Markdown twins must resolve at <canonical>.md (site/markdown-twin),
