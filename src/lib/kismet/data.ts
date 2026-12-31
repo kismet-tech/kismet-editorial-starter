@@ -1,3 +1,4 @@
+import { readResults } from '@/lib/read-results';
 import 'server-only';
 import { cache } from 'react';
 import { readPublishedGroups } from './published-groups';
@@ -225,4 +226,27 @@ export async function getArticle(slug: string): Promise<KismetArticleDetail | un
 
 export async function listArticleSlugs(): Promise<string[]> {
     return (await listArticles()).map(({ slug }) => slug);
+}
+
+export async function readCatalogResults(
+    options: VacationRentalListOptions,
+    query: Record<string, string | string[] | undefined>,
+    fullScope: boolean
+) {
+    const client = await getDataClient();
+    const read = (cursor?: string) =>
+        client.vacationRental.list({ ...options, limit: fullScope ? 50 : 24, cursor });
+    try {
+        return await readResults(read, query, fullScope);
+    } catch (error) {
+        if (
+            !fullScope &&
+            query.resultsCursor &&
+            error instanceof KismetApiError &&
+            error.code === 'INVALID_CURSOR'
+        ) {
+            return readResults(read, { ...query, resultsCursor: undefined }, false);
+        }
+        throw error;
+    }
 }
