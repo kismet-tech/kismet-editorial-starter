@@ -1,3 +1,5 @@
+import { ResultsNavigation } from '@/components/results-navigation';
+import { pageOfResults } from '@/lib/results-page-window';
 import { isDestination } from '@/lib/kismet/catalog-line';
 /** Phase 3B route fixture: Kismet-SDK/docs/evaluation/kismet-page-complete-fixtures-plan.md.
  *
@@ -34,6 +36,7 @@ import {
     getManager,
     listBookableProductGroups,
     listVacationRentals,
+    readCatalogResults,
 } from '@/lib/kismet/data';
 import {
     availableOrUnknownRentals,
@@ -53,8 +56,13 @@ export async function generateMetadata() {
     return toNextMetadata(collectionPageDefinition, siteDefinition);
 }
 
-async function loadCollectionPageDefinition() {
-    const [manager, vacationRentals] = await Promise.all([getManager(), listVacationRentals()]);
+async function loadCollectionPageDefinition(loaded?: {
+    manager: Awaited<ReturnType<typeof getManager>>;
+    vacationRentals: Awaited<ReturnType<typeof listVacationRentals>>;
+}) {
+    const [manager, vacationRentals] = loaded
+        ? [loaded.manager, loaded.vacationRentals] as const
+        : await Promise.all([getManager(), listVacationRentals({ limit: 24 })]);
     return definePage({
         type: KismetPageType.COLLECTION,
         canonicalUrl: `${canonicalSiteOrigin()}/properties`,
@@ -65,7 +73,10 @@ async function loadCollectionPageDefinition() {
 }
 
 export default async function PropertiesPage({ searchParams }: PropertiesPageProps) {
-    const requestedSearchParameters = await searchParams;
+    const query = await searchParams;
+    const requestedSearchParameters = { ...query };
+    delete requestedSearchParameters.resultsPage;
+    delete requestedSearchParameters.resultsCursor;
     // Canonicalize BEFORE any data fetch (KIS-17939): a non-canonical raw
     // query must not spend server reads, and the redirect target is by
     // construction canonical, so the redirected request renders.
@@ -74,12 +85,16 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
     // The ONE stay-query parser: canonical keys in, defaults applied, garbage
     // dropped silently (KIS-17817 rules).
     const stayQuery = stayQueryFromPage(requestedSearchParameters);
-    const [manager, bookableProductGroups, vacationRentals, datedAvailability] = await Promise.all([
+    const [manager, bookableProductGroups, catalog, datedAvailability] = await Promise.all([
         getManager(),
         listBookableProductGroups(),
         // The list call carries the requested SortKey (KIS-17774): the data
         // client orders the whole set server-side, not just the loaded page.
-        listVacationRentals(vacationRentalListOptionsFromStayQuery(stayQuery)),
+        readCatalogResults(
+            vacationRentalListOptionsFromStayQuery(stayQuery), query,
+            // The editorial theme shows an exact count. Sort and map need the full scope too.
+            Boolean(starterTheme || (stayQuery.checkIn && stayQuery.checkOut) || stayQuery.layout === 'map')
+        ),
         // A dated stay re-reads availability for the canonical dates server-side
         // (the browser cannot see the server's data client), so the results page
         // reflects the guest's dates without turning pricing into a quote.
@@ -95,13 +110,18 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
     // Undated sets keep the server's order; dated sets order through the SDK's
     // sortVacationRentals with unavailable rentals last (KIS-17770 contract).
     const orderedVacationRentals = orderedVacationRentalsFromStayResults(
-        vacationRentals,
+        catalog.data,
         datedAvailability,
         stayQuery.sort
     );
-    const visibleRentals = starterTheme
+    const eligible = starterTheme
         ? availableOrUnknownRentals(orderedVacationRentals, datedAvailability)
         : orderedVacationRentals;
+    const page = pageOfResults(eligible, [], query);
+    const visibleRentals = page.matches.map(home => ({
+        ...home,
+        media: { hero: home.media.hero, cardImages: home.media.cardImages?.slice(0, 5) },
+    }));
     const availabilityCounts = datedAvailability
         ? datedAvailability.data.reduce(
               (counts, availabilityResult) => {
@@ -116,7 +136,7 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
     const staySummary = datedAvailability
         ? `${datedAvailability.meta.checkIn} to ${datedAvailability.meta.checkOut} · ${stayQuery.guests} guest${stayQuery.guests === 1 ? '' : 's'}${stayQuery.pets ? ' · pet-friendly' : ''}`
         : undefined;
-    const collectionPageDefinition = await loadCollectionPageDefinition();
+    const collectionPageDefinition = await loadCollectionPageDefinition({ manager, vacationRentals: visibleRentals });
     // The served definition carries the stay-ordered rentals (the metadata
     // path fetches the unordered set; per-query ordering is presentation).
     const stayOrderedCollectionDefinition = {
@@ -145,29 +165,32 @@ export default async function PropertiesPage({ searchParams }: PropertiesPagePro
         </RecipeExample>
     );
     const results = (
-        <RecipeExample recipeId="catalog-list" subject={manager} subjects={visibleRentals}>
-            <ProvenancePropertyResults
-                products={visibleRentals}
-                collectionSlug={manager.slug}
-                filterToolbar={Boolean(starterTheme)}
-                serverDriven={starterTheme ? false : undefined}
-                mapComponent={starterTheme?.ResultsMap}
-                stayUrlSearchParams={requestedSearchParameters}
-                className="kismet-property-results"
-                availability={starterTheme ? (datedAvailability ?? null) : undefined}
-                showActionBar={starterTheme ? false : undefined}
-                showSavedStays={starterTheme ? false : undefined}
-                imageAspectRatio={starterTheme ? '4 / 3' : undefined}
-                emptyState={<p>No published stays match those filters.</p>}
-            />
-        </RecipeExample>
+        <div id="rental-results">
+            <RecipeExample recipeId="catalog-list" subject={manager} subjects={visibleRentals}>
+                <ProvenancePropertyResults
+                    products={visibleRentals}
+                    collectionSlug={manager.slug}
+                    filterToolbar={Boolean(starterTheme)}
+                    serverDriven
+                    mapComponent={starterTheme?.ResultsMap}
+                    stayUrlSearchParams={requestedSearchParameters}
+                    className="kismet-property-results"
+                    availability={datedAvailability && { ...datedAvailability, data: page.prices(datedAvailability.data) }}
+                    showActionBar={starterTheme ? false : undefined}
+                    showSavedStays={starterTheme ? false : undefined}
+                    imageAspectRatio={starterTheme ? '4 / 3' : undefined}
+                    emptyState={<p>No published stays match those filters.</p>}
+                />
+            </RecipeExample>
+            <ResultsNavigation nav={page.nav} links={{ first: catalog.first, next: catalog.next }} />
+        </div>
     );
 
     if (starterTheme) {
         return (
             <Kismet.Page {...pageProps}>
                 <starterTheme.Results
-                    count={visibleRentals.length}
+                    count={eligible.length}
                     search={<starterTheme.Search groups={bookableProductGroups.filter((group) => isDestination(group) || group.slug === stayQuery.group)} />}
                     detail={summary}
                 >

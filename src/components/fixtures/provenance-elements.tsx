@@ -99,7 +99,12 @@ export function ProvenancePropertyResults({
     const serverDriven = props.serverDriven ?? pathname === '/properties';
     // KIS-20856: island edits must refresh dated server results, not only their URL.
     const refreshResults = useCallback(
-        (search: string) => router.replace(`${pathname}${search}`, { scroll: false }),
+        (search: string) => {
+            const params = new URLSearchParams(search);
+            params.delete('resultsCursor');
+            params.delete('resultsPage');
+            router.replace(pathname + (params.size ? '?' + params : ''), { scroll: false });
+        },
         [router, pathname]
     );
     // The quick-view sheet reads this site's /api/results/[slug], never kismet.travel (KIS-18814).
