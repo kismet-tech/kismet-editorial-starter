@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import { layoutRefresh } from '@/lib/results-layout';
 import type { pageOfResults } from '@/lib/results-page-window';
 
 /** Use native links so Next does not prefetch another page of cards. */
@@ -12,15 +13,7 @@ export function ResultsNavigation({
 }) {
     useEffect(() => {
         // Fixtures changes layout by a shallow URL write. A map needs all pins.
-        function changeLayout() {
-            const url = new URL(window.location.href);
-            if ((url.searchParams.get('layout') === 'map') === nav.map) return;
-            url.searchParams.delete('resultsPage');
-            url.searchParams.delete('resultsCursor');
-            url.searchParams.delete('sheet');
-            url.hash = 'rental-results';
-            window.location.replace(url.href);
-        }
+        const changeLayout = layoutRefresh(nav.map, window);
         window.addEventListener('kismet:stay-url:ui', changeLayout);
         window.addEventListener('popstate', changeLayout);
         return () => {
