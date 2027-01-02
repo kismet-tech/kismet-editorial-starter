@@ -24,7 +24,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
         country: property.location?.country,
         imageUrls: property.media.gallery.map((image) => image.url),
     });
-    return new Response(markdown, {
+    return new Response(markdown + "\n[Rates and availability](" + canonicalUrl + "/rates.md)\n", {
         headers: { 'content-type': 'text/markdown; charset=utf-8' },
     });
 }

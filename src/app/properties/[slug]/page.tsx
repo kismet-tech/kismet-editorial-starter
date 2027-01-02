@@ -1,3 +1,4 @@
+import { ReaderCalendar } from "@/components/reader-calendar";
 // Phase 3B PROPERTY fixture: Kismet-SDK/docs/evaluation/kismet-page-complete-fixtures-plan.md.
 // Reference: Kismet-SDK/docs/evaluation/decisions.md (D27).
 //
@@ -180,6 +181,7 @@ export default async function PropertyDetailPage({ params, searchParams }: Props
                     {detail}
                 </main>
             )}
+            <ReaderCalendar slug={property.slug} ratesHref={`/properties/${encodeURIComponent(property.slug)}/rates.md`} />
         </Kismet.Page>
     );
 }

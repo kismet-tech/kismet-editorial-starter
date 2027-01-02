@@ -178,7 +178,7 @@ async function markdownTwinForKnownRoute(pageRoute: string): Promise<string | nu
                 ...(property.shortSummary ? { description: property.shortSummary } : {}),
                 data: property,
             })
-        );
+        ) + "\n[Rates and availability](" + canonicalUrl + "/rates.md)\n";
     }
     if (pathSegments[0] === 'groups' && pathSegments.length === 2) {
         const group = await getBookableProductGroup(pathSegments[1] ?? '');
